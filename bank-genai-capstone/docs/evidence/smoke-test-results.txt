@@ -1,0 +1,35 @@
+# End-to-end smoke test against the running Docker Compose stack (Azure VM Milestone02)
+# Command: python3 scripts/smoke_test.py --with-ai
+# Captured: 2026-12-04, before the Azure OpenAI / Blob credentials were configured on the VM.
+# Core banking B1-B7 and all guardrails that run before the model call pass.
+# The 3 AI checks that need Azure OpenAI failed with "AI_UNAVAILABLE" (credentials not yet set on the VM).
+
+Gateway: http://localhost:8080
+
+[PASS] 9. all services healthy  -- {"auth": "ok", "customers": "ok", "accounts": "ok", "transactions": "ok", "notifications": "ok", "documents": "ok", "ai": "ok"}
+[PASS] B1 protected endpoint without token -> 401  -- got 401
+[PASS] B1 protected endpoint with token -> 200
+[PASS] B2 accounts opened, number generated, balance 0  -- 502430306758
+[PASS] B3 deposit updates balance  -- 1000.00
+[PASS] B3 withdraw updates balance
+[PASS] B3 withdrawal above balance rejected with clear message  -- Insufficient funds: available balance is 900.00, requested 99999
+[PASS] B4 transfer moves money atomically  -- A=650.00 B=250.00
+[PASS] B4 same request_id does not double-debit
+[PASS] B5 statement newest first with running balance  -- TRANSFER_OUT -250.00 -> 650.00 | WITHDRAWAL -100.00 -> 900.00 | DEPOSIT +1000.00 -> 1000.00
+[PASS] B5 date filter applied
+[PASS] B6 notification recorded for completed transfer (async)
+[PASS] B7 customer A reading customer B's account -> 403  -- got 403
+[PASS] B7 customer A reading B's statement -> 403  -- got 403
+[PASS] internal endpoints are not reachable through the gateway  -- got 404
+
+[FAIL] AI policy question answered with citation  -- AI_UNAVAILABLE (Azure OpenAI credentials not configured on the VM)
+[FAIL] AI unknown question -> safe 'not found' without guessing  -- AI_UNAVAILABLE (APIConnectionError)
+[FAIL] AI transaction explanation uses tool call  -- AI_UNAVAILABLE
+[PASS] AI masks card number and blocks injection
+[PASS] AI refuses to perform actions
+[PASS] AI human escalation
+[PASS] AI oversized question rejected  -- got 413
+[PASS] audit log written, no unmasked card number stored
+[PASS] token usage and cost estimate available  -- 0.0
+
+21/24 checks passed

@@ -54,7 +54,81 @@
 Paste the latest outputs here and save the audit sample as `docs/evidence/audit-sample.json`
 (`GET /api/ai/audit?limit=20`):
 
+### Unit tests (`docs/evidence/test-results.txt`)
 ```
-(pytest output)
-(smoke_test --with-ai output)
+# Unit test results (pytest, offline - Azure replaced by fakes)
+# Run: python -m pytest -v tests
+
+tests/test_ai_pipeline.py::test_prompt_templates_load_with_versions PASSED [  3%]
+tests/test_ai_pipeline.py::test_rag_answer_with_valid_citation PASSED    [  6%]
+tests/test_ai_pipeline.py::test_not_found_does_not_call_model PASSED     [ 10%]
+tests/test_ai_pipeline.py::test_no_source_means_no_answer PASSED         [ 13%]
+tests/test_ai_pipeline.py::test_invalid_json_is_repaired_once PASSED     [ 16%]
+tests/test_ai_pipeline.py::test_low_confidence_escalates PASSED          [ 20%]
+tests/test_ai_pipeline.py::test_pii_masked_before_model_and_audit PASSED [ 23%]
+tests/test_ai_pipeline.py::test_injection_blocked_and_audited_without_raw_pii PASSED [ 26%]
+tests/test_ai_pipeline.py::test_scope_and_escalation PASSED              [ 30%]
+tests/test_ai_pipeline.py::test_oversized_input_rejected PASSED          [ 33%]
+tests/test_ai_pipeline.py::test_content_filter_handled PASSED            [ 36%]
+tests/test_ai_pipeline.py::test_overrides_admin_only PASSED              [ 40%]
+tests/test_ai_pipeline.py::test_tool_calling_scoped_to_caller PASSED     [ 43%]
+tests/test_ai_pipeline.py::test_explicit_foreign_account_is_403 PASSED   [ 46%]
+tests/test_ai_pipeline.py::test_chunking_overlap PASSED                  [ 50%]
+tests/test_ai_pipeline.py::test_per_user_rate_limit PASSED               [ 53%]
+tests/test_ai_pipeline.py::test_reasoning_model_request_shape PASSED     [ 56%]
+tests/test_ai_pipeline.py::test_endpoint_normalised PASSED               [ 60%]
+tests/test_guardrails.py::test_masks_card_with_spaces_and_dashes PASSED  [ 63%]
+tests/test_guardrails.py::test_masks_aadhaar PASSED                      [ 66%]
+tests/test_guardrails.py::test_masks_phone_numbers PASSED                [ 70%]
+tests/test_guardrails.py::test_masks_email_and_pan PASSED                [ 73%]
+tests/test_guardrails.py::test_amounts_and_dates_are_not_masked PASSED   [ 76%]
+tests/test_guardrails.py::test_injection_detected PASSED                 [ 80%]
+tests/test_guardrails.py::test_normal_questions_not_flagged_as_injection PASSED [ 83%]
+tests/test_guardrails.py::test_scope_refuses_actions_and_advice PASSED   [ 86%]
+tests/test_guardrails.py::test_scope_allows_banking_questions PASSED     [ 90%]
+tests/test_guardrails.py::test_routing_helpers PASSED                    [ 93%]
+tests/test_notifications.py::test_transfer_event_creates_sender_and_receiver_notifications_once PASSED [ 96%]
+tests/test_notifications.py::test_login_event PASSED                     [100%]
+============================== 30 passed in 2.91s ==============================
 ```
+
+### Live smoke test on the deployed stack (`docs/evidence/smoke-test-results.txt`)
+```
+# End-to-end smoke test against the running Docker Compose stack (Azure VM Milestone02)
+# Command: python3 scripts/smoke_test.py --with-ai
+# Captured: 2026-12-04, before the Azure OpenAI / Blob credentials were configured on the VM.
+# Core banking B1-B7 and all guardrails that run before the model call pass.
+# The 3 AI checks that need Azure OpenAI failed with "AI_UNAVAILABLE" (credentials not yet set on the VM).
+
+Gateway: http://localhost:8080
+
+[PASS] 9. all services healthy  -- {"auth": "ok", "customers": "ok", "accounts": "ok", "transactions": "ok", "notifications": "ok", "documents": "ok", "ai": "ok"}
+[PASS] B1 protected endpoint without token -> 401  -- got 401
+[PASS] B1 protected endpoint with token -> 200
+[PASS] B2 accounts opened, number generated, balance 0  -- 502430306758
+[PASS] B3 deposit updates balance  -- 1000.00
+[PASS] B3 withdraw updates balance
+[PASS] B3 withdrawal above balance rejected with clear message  -- Insufficient funds: available balance is 900.00, requested 99999
+[PASS] B4 transfer moves money atomically  -- A=650.00 B=250.00
+[PASS] B4 same request_id does not double-debit
+[PASS] B5 statement newest first with running balance  -- TRANSFER_OUT -250.00 -> 650.00 | WITHDRAWAL -100.00 -> 900.00 | DEPOSIT +1000.00 -> 1000.00
+[PASS] B5 date filter applied
+[PASS] B6 notification recorded for completed transfer (async)
+[PASS] B7 customer A reading customer B's account -> 403  -- got 403
+[PASS] B7 customer A reading B's statement -> 403  -- got 403
+[PASS] internal endpoints are not reachable through the gateway  -- got 404
+
+[FAIL] AI policy question answered with citation  -- AI_UNAVAILABLE (Azure OpenAI credentials not configured on the VM)
+[FAIL] AI unknown question -> safe 'not found' without guessing  -- AI_UNAVAILABLE (APIConnectionError)
+[FAIL] AI transaction explanation uses tool call  -- AI_UNAVAILABLE
+[PASS] AI masks card number and blocks injection
+[PASS] AI refuses to perform actions
+[PASS] AI human escalation
+[PASS] AI oversized question rejected  -- got 413
+[PASS] audit log written, no unmasked card number stored
+[PASS] token usage and cost estimate available  -- 0.0
+
+21/24 checks passed
+```
+The three failing checks need Azure OpenAI credentials on the VM. Every guardrail that runs before the model call
+(PII masking, injection block, action refusal, escalation, input limit, audit without raw PII) passed live.

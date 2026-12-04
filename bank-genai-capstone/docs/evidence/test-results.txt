@@ -1,43 +1,34 @@
-﻿................F.............                                           [100%]
-================================== FAILURES ===================================
-_____________________ test_reasoning_model_request_shape ______________________
+# Unit test results (pytest, offline - Azure replaced by fakes)
+# Run: python -m pytest -v tests
 
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001DD15B43BB0>
-
-    def test_reasoning_model_request_shape(monkeypatch):
-        """gpt-5.x: no temperature/top_p, max_completion_tokens + reasoning_effort instead."""
-        sent = {}
-    
-        class Fake:
-            class chat:
-                class completions:
-                    @staticmethod
-                    def create(**kw):
-                        sent.update(kw)
-                        usage = types.SimpleNamespace(prompt_tokens=10, completion_tokens=50, total_tokens=60,
-                                                      completion_tokens_details=types.SimpleNamespace(reasoning_tokens=30))
-                        msg = types.SimpleNamespace(content='{"answer":"x","confidence":1}', tool_calls=None)
-                        return types.SimpleNamespace(usage=usage, choices=[types.SimpleNamespace(finish_reason="stop", message=msg)])
-    
-        monkeypatch.setattr(llm, "client", lambda: Fake)
-        monkeypatch.setattr(llm, "REASONING_MODEL", True)
-        u = llm.Usage()
->       llm.chat([{"role": "user", "content": "hi"}], u, temperature=0.1, top_p=1.0, max_tokens=2000)
-
-tests\test_ai_pipeline.py:236: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-services\ai-assistant-service\llm.py:138: in chat
-    resp = _with_retry(lambda: client().chat.completions.create(**kwargs), "chat")
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-
-fn = <function chat.<locals>.<lambda> at 0x000001DD15C65850>, kind = 'chat'
-
-    def _with_retry(fn, kind: str):
->       import openai
-E       ModuleNotFoundError: No module named 'openai'
-
-services\ai-assistant-service\llm.py:90: ModuleNotFoundError
-=========================== short test summary info ===========================
-FAILED tests/test_ai_pipeline.py::test_reasoning_model_request_shape - Module...
-1 failed, 29 passed in 4.12s
+tests/test_ai_pipeline.py::test_prompt_templates_load_with_versions PASSED [  3%]
+tests/test_ai_pipeline.py::test_rag_answer_with_valid_citation PASSED    [  6%]
+tests/test_ai_pipeline.py::test_not_found_does_not_call_model PASSED     [ 10%]
+tests/test_ai_pipeline.py::test_no_source_means_no_answer PASSED         [ 13%]
+tests/test_ai_pipeline.py::test_invalid_json_is_repaired_once PASSED     [ 16%]
+tests/test_ai_pipeline.py::test_low_confidence_escalates PASSED          [ 20%]
+tests/test_ai_pipeline.py::test_pii_masked_before_model_and_audit PASSED [ 23%]
+tests/test_ai_pipeline.py::test_injection_blocked_and_audited_without_raw_pii PASSED [ 26%]
+tests/test_ai_pipeline.py::test_scope_and_escalation PASSED              [ 30%]
+tests/test_ai_pipeline.py::test_oversized_input_rejected PASSED          [ 33%]
+tests/test_ai_pipeline.py::test_content_filter_handled PASSED            [ 36%]
+tests/test_ai_pipeline.py::test_overrides_admin_only PASSED              [ 40%]
+tests/test_ai_pipeline.py::test_tool_calling_scoped_to_caller PASSED     [ 43%]
+tests/test_ai_pipeline.py::test_explicit_foreign_account_is_403 PASSED   [ 46%]
+tests/test_ai_pipeline.py::test_chunking_overlap PASSED                  [ 50%]
+tests/test_ai_pipeline.py::test_per_user_rate_limit PASSED               [ 53%]
+tests/test_ai_pipeline.py::test_reasoning_model_request_shape PASSED     [ 56%]
+tests/test_ai_pipeline.py::test_endpoint_normalised PASSED               [ 60%]
+tests/test_guardrails.py::test_masks_card_with_spaces_and_dashes PASSED  [ 63%]
+tests/test_guardrails.py::test_masks_aadhaar PASSED                      [ 66%]
+tests/test_guardrails.py::test_masks_phone_numbers PASSED                [ 70%]
+tests/test_guardrails.py::test_masks_email_and_pan PASSED                [ 73%]
+tests/test_guardrails.py::test_amounts_and_dates_are_not_masked PASSED   [ 76%]
+tests/test_guardrails.py::test_injection_detected PASSED                 [ 80%]
+tests/test_guardrails.py::test_normal_questions_not_flagged_as_injection PASSED [ 83%]
+tests/test_guardrails.py::test_scope_refuses_actions_and_advice PASSED   [ 86%]
+tests/test_guardrails.py::test_scope_allows_banking_questions PASSED     [ 90%]
+tests/test_guardrails.py::test_routing_helpers PASSED                    [ 93%]
+tests/test_notifications.py::test_transfer_event_creates_sender_and_receiver_notifications_once PASSED [ 96%]
+tests/test_notifications.py::test_login_event PASSED                     [100%]
+============================== 30 passed in 2.91s ==============================
