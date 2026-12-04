@@ -28,6 +28,14 @@
 6. **Ten cited test questions and two not-found questions**: run `python eval/run_experiments.py GUARD E1`, or ask
    Q01-Q12 / U01-U02 from `eval/evaluation_set.csv` in Postman, and paste the results below.
 
+## Live demo: new document uploaded and answered (demo steps 13-14)
+| Step | Result | Evidence |
+|---|---|---|
+| ADMIN uploads `foreign-currency-remittance-policy.txt` through document-service | `http=201 blob=uploaded ingest=indexed chunks=1`; vector DB **11 -> 12 points** | `docs/evidence/demo-new-document-ingested.png` |
+| Ask "What is the yearly limit for sending money abroad?" | "USD 250,000 (or its equivalent) per financial year (April to March) per individual" - cited `foreign-currency-remittance-policy.txt` p.1, score 0.8505, 712 tokens | `docs/evidence/demo-new-document-answer.png` |
+| Ask "What is the charge for sending money abroad through the mobile app?" | "Rs 250 per transaction, plus GST at 18%" - cited same document p.1, score 0.8362 | `docs/evidence/demo-new-document-answer.png` |
+| Re-run ingestion over the whole container | every blob `unchanged`, `chunks=0`, total stays **12 points** - no duplicates | `docs/evidence/reingest-no-duplicates.png` |
+
 ## Test questions with cited answers
 > **Run 2026-12-04:** 8 documents uploaded to Blob and indexed into Qdrant: **11 chunks**, 1,536-dim ada-002
 > vectors, cosine distance (`docs/evidence/ingestion-output.txt`, `ingestion-logs.txt`, `vector-stats.json`).
