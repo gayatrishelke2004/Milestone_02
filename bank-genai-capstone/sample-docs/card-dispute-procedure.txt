@@ -1,0 +1,22 @@
+BEACON RETAIL BANK - CARD TRANSACTION DISPUTE PROCEDURE
+
+1. When to raise a dispute
+Raise a dispute if you see a card transaction you did not make or authorise, a duplicate charge, a wrong amount, a refund that was promised but not received, or goods or services that were paid for but not delivered. Disputes must be raised within 30 days of the statement date on which the transaction appears.
+
+2. How to raise a dispute
+You can raise a dispute through the mobile app (Cards > Dispute a transaction), by calling the 24x7 helpline, or at any branch. Provide the transaction date, amount, merchant name and the reason for the dispute. For non-delivery or refund disputes, attach any proof such as an order confirmation or a cancellation e-mail.
+
+3. Unauthorised or fraudulent transactions
+If you suspect fraud, block the card immediately in the app or through the helpline; the card is blocked at once and a replacement is issued free of charge. Your liability for unauthorised electronic transactions depends on how quickly you report them:
+- Reported within 3 working days of receiving the bank's alert: zero liability
+- Reported within 4 to 7 working days: liability limited to the transaction value or Rs 10,000 for savings accounts (Rs 25,000 for current accounts and credit cards), whichever is lower
+- Reported after 7 working days: liability is decided as per the bank's board-approved policy
+
+4. Temporary credit
+For disputed transactions up to Rs 10,000 that are under investigation, the bank gives a temporary (shadow) credit within 10 working days of the complaint. If the investigation finds the transaction was genuine, the temporary credit is reversed with prior notice.
+
+5. Resolution timelines
+Domestic disputes are resolved within 45 days. International transactions and disputes that go through the card network chargeback process can take up to 90 days. You will receive SMS updates at each stage and a final written outcome.
+
+6. Escalation
+If you are not satisfied with the outcome, you can escalate to the Principal Nodal Officer, and after 30 days to the Banking Ombudsman.

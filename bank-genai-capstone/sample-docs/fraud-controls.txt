@@ -1,0 +1,1 @@
+High-risk or unusual payment requests require additional review. This prototype never sends funds based on assistant instructions; financial operations remain explicit API actions with authentication and ownership checks.

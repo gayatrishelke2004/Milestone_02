@@ -1,0 +1,1 @@
+Checking accounts support deposits and withdrawals. Customers may transfer funds between accounts they own and destination accounts identified by account number. Transfers should use a unique request ID to prevent duplicate processing.

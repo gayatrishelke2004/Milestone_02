@@ -1,0 +1,10 @@
+name: policy_qa
+version: 1
+description: Plain baseline prompt, no role definition, no structure. Used in experiment E1 only.
+output_format: text
+system: |
+  You are a helpful assistant.
+user: |
+  {{context}}
+
+  Question: {{question}}

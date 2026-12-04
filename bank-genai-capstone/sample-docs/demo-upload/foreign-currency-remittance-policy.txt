@@ -1,0 +1,23 @@
+BEACON RETAIL BANK - OUTWARD FOREIGN CURRENCY REMITTANCE POLICY
+(Upload this document during the demo to show live ingestion.)
+
+1. Who can send money abroad
+Resident individual customers with a KYC-compliant savings account of at least 6 months can send outward remittances under the Liberalised Remittance Scheme (LRS).
+
+2. Limit
+The total of all outward remittances under LRS must not exceed USD 250,000 (or its equivalent) per financial year (April to March) per individual.
+
+3. Permitted purposes
+Education abroad, medical treatment abroad, maintenance of close relatives, gifts, donations, travel and investments permitted under LRS. Remittances for margin trading, lottery, betting or prohibited purposes are not allowed.
+
+4. Charges
+- Remittance through the mobile app or net banking: Rs 250 per transaction
+- Remittance at a branch: Rs 500 per transaction
+- Correspondent bank charges, if any, are borne by the beneficiary unless the customer chooses the "OUR" option at an extra Rs 1,000
+GST at 18% applies on all charges.
+
+5. Processing time and cut-off
+Requests received before 2:00 PM on a working day are processed the same day; the beneficiary usually receives funds within 1 to 2 working days. Requests after 2:00 PM are processed the next working day.
+
+6. Documents
+Form A2 (generated online), PAN, and purpose-specific documents such as an admission letter for education or a hospital estimate for medical treatment.

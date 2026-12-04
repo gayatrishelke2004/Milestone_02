@@ -1,0 +1,1 @@
+Customer identity records require full name, contact information, and verified identity. PENDING profiles must not be marked VERIFIED until the bank's administrator approves the customer KYC review.
