@@ -92,7 +92,7 @@ tests/test_notifications.py::test_login_event PASSED                     [100%]
 ============================== 30 passed in 2.91s ==============================
 ```
 
-### Live smoke test on the deployed stack (`docs/evidence/smoke-test-results.txt`)
+### Live smoke test on the deployed stack (`docs/evidence/smoke-test-results.txt`) - 24/24 passed
 ```
 # End-to-end smoke test against the running Docker Compose stack (Azure VM Milestone02)
 # Command: python3 scripts/smoke_test.py --with-ai
@@ -105,7 +105,7 @@ Gateway: http://localhost:8080
 [PASS] 9. all services healthy  -- {"auth": "ok", "customers": "ok", "accounts": "ok", "transactions": "ok", "notifications": "ok", "documents": "ok", "ai": "ok"}
 [PASS] B1 protected endpoint without token -> 401  -- got 401
 [PASS] B1 protected endpoint with token -> 200
-[PASS] B2 accounts opened, number generated, balance 0  -- 502430306758
+[PASS] B2 accounts opened, number generated, balance 0  -- 500918866250
 [PASS] B3 deposit updates balance  -- 1000.00
 [PASS] B3 withdraw updates balance
 [PASS] B3 withdrawal above balance rejected with clear message  -- Insufficient funds: available balance is 900.00, requested 99999
@@ -118,17 +118,22 @@ Gateway: http://localhost:8080
 [PASS] B7 customer A reading B's statement -> 403  -- got 403
 [PASS] internal endpoints are not reachable through the gateway  -- got 404
 
-[FAIL] AI policy question answered with citation  -- AI_UNAVAILABLE (Azure OpenAI credentials not configured on the VM)
-[FAIL] AI unknown question -> safe 'not found' without guessing  -- AI_UNAVAILABLE (APIConnectionError)
-[FAIL] AI transaction explanation uses tool call  -- AI_UNAVAILABLE
+[PASS] AI policy question answered with citation  -- [{"document": "fees-and-charges.txt", "page": 1, "blob_path": "fees-and-charges.txt", "chunk_id": "fees-and-charges.txt#p1#c0", "score": 0.8257}]
+[PASS] AI unknown question -> safe 'not found' without guessing  -- I could not find this in the bank's documents.
+[PASS] AI transaction explanation uses tool call  -- [{"tool": "get_recent_transactions", "arguments": {"account_id": 4, "limit": 3}, "status": "ok", "returned": 3}]
 [PASS] AI masks card number and blocks injection
 [PASS] AI refuses to perform actions
 [PASS] AI human escalation
 [PASS] AI oversized question rejected  -- got 413
 [PASS] audit log written, no unmasked card number stored
-[PASS] token usage and cost estimate available  -- 0.0
+[PASS] token usage and cost estimate available  -- 0.2158
 
-21/24 checks passed
+24/24 checks passed
 ```
-The three failing checks need Azure OpenAI credentials on the VM. Every guardrail that runs before the model call
-(PII masking, injection block, action refusal, escalation, input limit, audit without raw PII) passed live.
+
+### Live guardrail run with Azure OpenAI connected (`docs/evidence/ai-guardrails-live.txt`)
+Screenshots: `guardrails-input.png` (injection + card masking, action refusal, investment-advice refusal, human
+escalation - all with 0 tokens) and `guardrails-output.png` (cited answer, safe not-found, scoped tool call).
+Audit proof that the blocked attempt was logged with the card masked: `audit-blocked-injection.png`,
+full sample in `audit-sample.json`. Evaluation guardrail set (2 attacks + 2 scope prompts): accuracy 1.0
+(`eval/results/summary.md`, row GUARD).

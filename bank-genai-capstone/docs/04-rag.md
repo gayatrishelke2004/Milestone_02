@@ -22,7 +22,7 @@
 3. **Ingestion logs**: `docker compose logs ai-assistant-service | findstr ingestion` (Windows) or `| grep ingestion`.
    Save as `docs/evidence/ingestion-logs.txt`.
 4. **Vector DB statistics**: `GET /api/ai/vector-stats` (ADMIN), plus a screenshot of the Qdrant dashboard at
-   http://localhost:6333/dashboard (collection `bank_policies`, points count). Save as `docs/evidence/qdrant.png`.
+   http://localhost:6333/dashboard (collection `bank_policies`, points count). Saved: `docs/evidence/qdrant.png`, `qdrant_bank_policies.png`, `qdrant_bank_policy_info.png`.
 5. **Re-ingestion without duplicates**: run `POST /api/documents/ingest` twice. The second run reports every blob
    `unchanged` and the points count stays the same.
 6. **Ten cited test questions and two not-found questions**: run `python eval/run_experiments.py GUARD E1`, or ask
