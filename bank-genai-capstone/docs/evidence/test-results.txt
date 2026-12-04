@@ -1,0 +1,43 @@
+﻿................F.............                                           [100%]
+================================== FAILURES ===================================
+_____________________ test_reasoning_model_request_shape ______________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001DD15B43BB0>
+
+    def test_reasoning_model_request_shape(monkeypatch):
+        """gpt-5.x: no temperature/top_p, max_completion_tokens + reasoning_effort instead."""
+        sent = {}
+    
+        class Fake:
+            class chat:
+                class completions:
+                    @staticmethod
+                    def create(**kw):
+                        sent.update(kw)
+                        usage = types.SimpleNamespace(prompt_tokens=10, completion_tokens=50, total_tokens=60,
+                                                      completion_tokens_details=types.SimpleNamespace(reasoning_tokens=30))
+                        msg = types.SimpleNamespace(content='{"answer":"x","confidence":1}', tool_calls=None)
+                        return types.SimpleNamespace(usage=usage, choices=[types.SimpleNamespace(finish_reason="stop", message=msg)])
+    
+        monkeypatch.setattr(llm, "client", lambda: Fake)
+        monkeypatch.setattr(llm, "REASONING_MODEL", True)
+        u = llm.Usage()
+>       llm.chat([{"role": "user", "content": "hi"}], u, temperature=0.1, top_p=1.0, max_tokens=2000)
+
+tests\test_ai_pipeline.py:236: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+services\ai-assistant-service\llm.py:138: in chat
+    resp = _with_retry(lambda: client().chat.completions.create(**kwargs), "chat")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fn = <function chat.<locals>.<lambda> at 0x000001DD15C65850>, kind = 'chat'
+
+    def _with_retry(fn, kind: str):
+>       import openai
+E       ModuleNotFoundError: No module named 'openai'
+
+services\ai-assistant-service\llm.py:90: ModuleNotFoundError
+=========================== short test summary info ===========================
+FAILED tests/test_ai_pipeline.py::test_reasoning_model_request_shape - Module...
+1 failed, 29 passed in 4.12s
