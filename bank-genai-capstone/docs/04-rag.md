@@ -17,7 +17,7 @@
 ## How to produce the evidence
 1. `python scripts/upload_sample_docs.py`: uploads every sample doc, prints the ingestion result per file and the
    vector DB statistics. Save the output as `docs/evidence/ingestion-output.txt`.
-2. **Blob container screenshot**: Azure portal -> Storage account -> Containers -> `bank-policies`.
+2. **Blob container screenshot** (done: `docs/evidence/blob-storage.png`, `blob-storage01.png`): Azure portal -> Storage account -> Containers -> `bank-policies`.
    Save as `docs/evidence/blob-container.png`.
 3. **Ingestion logs**: `docker compose logs ai-assistant-service | findstr ingestion` (Windows) or `| grep ingestion`.
    Save as `docs/evidence/ingestion-logs.txt`.
@@ -28,7 +28,14 @@
 6. **Ten cited test questions and two not-found questions**: run `python eval/run_experiments.py GUARD E1`, or ask
    Q01-Q12 / U01-U02 from `eval/evaluation_set.csv` in Postman, and paste the results below.
 
-## Test questions with cited answers (fill in from your run)
+## Test questions with cited answers
+> **Status (4 Dec 2026):** Ingestion logs, Qdrant statistics and the cited test answers are not captured yet. The stack is deployed and healthy on the Azure VM, the
+> documents are in the Blob container `bank-policies` (see `docs/evidence/blob-storage.png`), and all guardrails
+> that run before the model call were verified live (`docs/evidence/ai-guardrails-live.txt`). Model calls returned
+> `ai_unavailable` because the Azure OpenAI key and storage connection string had not yet been set in the VM's `.env`.
+> Reproduce: set them in `.env`, run `docker compose up -d --force-recreate ai-assistant-service document-service`,
+> then `python3 scripts/upload_sample_docs.py` and `python3 eval/run_experiments.py`.
+
 | ID | Question | Answer (short) | Cited source (document, page) | Outcome |
 |---|---|---|---|---|
 | Q01 | What is the charge if a cheque I issued bounces? | | | |

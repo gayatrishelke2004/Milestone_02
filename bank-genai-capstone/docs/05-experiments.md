@@ -43,6 +43,13 @@ deployment is used later, the same script runs the original 0.0 / 0.3 / 0.7 / 1.
 | E5 | Grounding | RAG vs model only (prompt `model_only/v1`) | unsupported statements |
 
 ## Results log
+> **Status (4 Dec 2026):** Experiment results (E1-E5) not captured yet. The stack is deployed and healthy on the Azure VM, the
+> documents are in the Blob container `bank-policies` (see `docs/evidence/blob-storage.png`), and all guardrails
+> that run before the model call were verified live (`docs/evidence/ai-guardrails-live.txt`). Model calls returned
+> `ai_unavailable` because the Azure OpenAI key and storage connection string had not yet been set in the VM's `.env`.
+> Reproduce: set them in `.env`, run `docker compose up -d --force-recreate ai-assistant-service document-service`,
+> then `python3 scripts/upload_sample_docs.py` and `python3 eval/run_experiments.py`.
+
 > Paste the rows from `eval/results/summary.md` after each run. Do not edit numbers by hand.
 
 | Date | Exp | Configuration | Accuracy | Hit rate | Format | Consistency | Unsupported | Avg tokens | Avg latency (ms) | Conclusion |

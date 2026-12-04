@@ -74,6 +74,14 @@ USD 0.0055 per question, or **about USD 5.5 per 1,000 questions**. Output (reaso
 why reasoning effort is kept low. Not-found and blocked questions cost almost nothing because the chat model is never
 called.
 
+The measured figures come from `GET /api/ai/usage` after running the evaluation.
+> **Status (4 Dec 2026):** The measured cost per 1,000 questions is not captured yet. The stack is deployed and healthy on the Azure VM, the
+> documents are in the Blob container `bank-policies` (see `docs/evidence/blob-storage.png`), and all guardrails
+> that run before the model call were verified live (`docs/evidence/ai-guardrails-live.txt`). Model calls returned
+> `ai_unavailable` because the Azure OpenAI key and storage connection string had not yet been set in the VM's `.env`.
+> Reproduce: set them in `.env`, run `docker compose up -d --force-recreate ai-assistant-service document-service`,
+> then `python3 scripts/upload_sample_docs.py` and `python3 eval/run_experiments.py`.
+
 | Measured from token logs (fill in after running eval) | Value |
 |---|---|
 | Questions in audit log | |
