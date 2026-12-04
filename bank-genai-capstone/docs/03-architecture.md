@@ -12,6 +12,10 @@ Azure is used for exactly two things:
 
 ## 2. Service diagram
 
+![System architecture](images/01-system-architecture.png)
+
+Mermaid version (renders on GitHub):
+
 ```mermaid
 flowchart TB
     client[Client: Postman / smoke test] -->|HTTPS JSON + JWT| gw[api-gateway :8080<br/>routing, JWT check, rate limit,<br/>correlation ID]
@@ -100,6 +104,8 @@ balance or statement returns **403**. The AI tool is scoped the same way.
 
 ## 6. Event flow
 
+![Transfer and event flow](images/04-transfer-event-flow.png)
+
 ```mermaid
 sequenceDiagram
     participant T as transaction-service
@@ -117,6 +123,8 @@ sequenceDiagram
 ## 7. AI flow
 
 ### 7.1 Ingestion (Azure Blob -> Qdrant)
+
+![RAG ingestion pipeline](images/03-rag-ingestion.png)
 ```mermaid
 sequenceDiagram
     participant Admin
@@ -139,6 +147,8 @@ Re-ingestion never duplicates chunks. Unchanged blobs (same ETag) are skipped. A
 deleted before the new ones are written, and point IDs are deterministic.
 
 ### 7.2 Question answering (`POST /api/ai/chat`)
+
+![AI request flow](images/02-ai-query-flow.png)
 ```mermaid
 flowchart LR
     q[question] --> rl{per-user<br/>rate limit} --> sz{size limit<br/>300 tokens} --> pii[mask PII] --> inj{injection?}

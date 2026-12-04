@@ -1,0 +1,58 @@
+digraph G {
+  graph [rankdir=TB, fontname="Helvetica", fontsize=22, labelloc=t, label="Bank GenAI Capstone - System Architecture\n ", pad=0.4, nodesep=0.45, ranksep=0.75, bgcolor="white", splines=spline, newrank=true];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=13, penwidth=1.4, margin="0.18,0.10"];
+  edge  [fontname="Helvetica", fontsize=10, color="#555555", penwidth=1.2, arrowsize=0.8];
+
+  client [label="Client\nPostman / smoke test / browser", fillcolor="#F2F2F2", color="#888888"];
+  gw [label="api-gateway  :8080\nrouting | JWT check | rate limit\ncorrelation ID | blocks /internal", fillcolor="#1F4E79", fontcolor="white", color="#1F4E79", fontsize=14];
+
+  subgraph cluster_svc {
+    label="Docker Compose network  (one container + one data store per service, no shared database)"; fontsize=13; fontcolor="#1F4E79";
+    style="rounded,dashed"; color="#1F4E79"; margin=18;
+    auth  [label="auth-service\nregister | login | JWT | roles", fillcolor="#DDEBF7", color="#2E75B6"];
+    cust  [label="customer-service\nprofile | KYC status", fillcolor="#DDEBF7", color="#2E75B6"];
+    acct  [label="account-service\nopen | balance | atomic postings", fillcolor="#DDEBF7", color="#2E75B6"];
+    txn   [label="transaction-service\ndeposit | withdraw | transfer\nstatement | idempotency", fillcolor="#DDEBF7", color="#2E75B6"];
+    notif [label="notification-service\nconsumes events", fillcolor="#DDEBF7", color="#2E75B6"];
+    doc   [label="document-service\nADMIN upload | list | fetch", fillcolor="#E2EFDA", color="#548235"];
+    ai    [label="ai-assistant-service\nchat | RAG | prompts | guardrails\nfunction calling | audit | cost", fillcolor="#FCE4D6", color="#C55A11", fontsize=14];
+
+    authdb  [label="PostgreSQL\nauth_db", shape=cylinder, fillcolor="#FFFFFF", color="#2E75B6"];
+    custdb  [label="PostgreSQL\ncustomer_db", shape=cylinder, fillcolor="#FFFFFF", color="#2E75B6"];
+    acctdb  [label="PostgreSQL\naccount_db", shape=cylinder, fillcolor="#FFFFFF", color="#2E75B6"];
+    txndb   [label="PostgreSQL\ntransaction_db", shape=cylinder, fillcolor="#FFFFFF", color="#2E75B6"];
+    notifdb [label="SQLite\nnotifications", shape=cylinder, fillcolor="#FFFFFF", color="#2E75B6"];
+    mq      [label="RabbitMQ\nqueue: bank.events", shape=box3d, style="filled", fillcolor="#FFF2CC", color="#BF9000"];
+    qdrant  [label="Qdrant\nvector DB\nbank_policies", shape=cylinder, fillcolor="#FFFFFF", color="#C55A11"];
+    audit   [label="SQLite\nAI audit log", shape=cylinder, fillcolor="#FFFFFF", color="#C55A11"];
+  }
+
+  subgraph cluster_azure {
+    label="Microsoft Azure"; fontsize=13; fontcolor="#0078D4"; style="rounded,filled"; fillcolor="#EAF4FC"; color="#0078D4"; margin=16;
+    blob [label="Azure Blob Storage\ncontainer: bank-policies\n(PDF / DOCX / TXT)", shape=cylinder, fillcolor="#FFFFFF", color="#0078D4"];
+    aoai [label="Azure OpenAI\nchat: gpt-5.1\nembeddings: text-embedding-ada-002", fillcolor="#FFFFFF", color="#0078D4"];
+  }
+
+  client -> gw [label=" HTTPS + JWT", penwidth=1.8];
+  gw -> auth [label=" /validate"];
+  gw -> {cust acct txn notif doc ai};
+
+  auth -> authdb; cust -> custdb; acct -> acctdb; txn -> txndb; notif -> notifdb;
+  ai -> qdrant; ai -> audit;
+
+  acct -> cust [label=" profile exists?", style=dashed, constraint=false];
+  txn -> acct  [label=" REST: postings /\n transfers (internal)", style=dashed];
+  ai -> txn    [label=" tool: get_recent_\n transactions", style=dashed, color="#C55A11", fontcolor="#C55A11"];
+  ai -> acct   [label=" my accounts", style=dashed, color="#C55A11", fontcolor="#C55A11", constraint=false];
+  doc -> ai    [label=" ingest blob", style=dashed, color="#548235", fontcolor="#548235", constraint=false];
+
+  auth -> mq  [label=" user.login", color="#BF9000", fontcolor="#BF9000"];
+  txn -> mq   [label=" transfer.completed", color="#BF9000", fontcolor="#BF9000"];
+  mq -> notif [label=" async consume", color="#BF9000", fontcolor="#BF9000"];
+
+  doc -> blob [label=" upload", color="#0078D4", fontcolor="#0078D4"];
+  ai -> blob  [label=" read for ingestion", color="#0078D4", fontcolor="#0078D4"];
+  ai -> aoai  [label=" chat + embeddings", color="#0078D4", fontcolor="#0078D4", penwidth=1.8];
+
+  {rank=same; authdb custdb acctdb txndb notifdb qdrant audit}
+}

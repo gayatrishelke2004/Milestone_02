@@ -1,0 +1,18 @@
+digraph G {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=20, labelloc=t, label="Transfer: Atomic, Idempotent, Event-Driven Notification\n ", pad=0.4, nodesep=0.45, ranksep=0.5, bgcolor="white"];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=12, fillcolor="#DDEBF7", color="#2E75B6", penwidth=1.3];
+  edge [fontname="Helvetica", fontsize=10, color="#555555"];
+  c   [label="Customer\nPOST /transfer\nrequest_id = idempotency key", fillcolor="#F2F2F2", color="#888888"];
+  t1  [label="transaction-service\ninsert operation\n(request_id UNIQUE, PENDING)"];
+  rep [label="request_id seen?", shape=diamond, fillcolor="#FFF2CC", color="#BF9000"];
+  old [label="return stored result\nidempotent_replay = true\n(no double debit)", fillcolor="#E2EFDA", color="#548235"];
+  a   [label="account-service\nlock both rows (FOR UPDATE)\ncheck owner + funds\ndebit + credit + posting\nONE commit = atomic", fillcolor="#FCE4D6", color="#C55A11"];
+  t2  [label="transaction-service\nstatement entries\n(balance_after) -> COMPLETED"];
+  resp[label="200 OK to customer\n(does not wait for notification)", fillcolor="#1F4E79", fontcolor="white", color="#1F4E79"];
+  mq  [label="RabbitMQ\ntransfer.completed\n(+ correlation ID header)", shape=box3d, style=filled, fillcolor="#FFF2CC", color="#BF9000"];
+  ob  [label="outbox retry\nevery 10 s if broker down", style="rounded,dashed,filled", fillcolor="#FFFFFF"];
+  n   [label="notification-service\nsender + receiver notifications\n(dedupe on event key)"];
+  c -> t1 -> rep; rep -> old [label="yes"]; rep -> a [label="no"];
+  a -> t2 -> resp; t2 -> mq [label=" publish", color="#BF9000"]; t2 -> ob [style=dashed]; ob -> mq [style=dashed];
+  mq -> n [label=" async", color="#BF9000"];
+}

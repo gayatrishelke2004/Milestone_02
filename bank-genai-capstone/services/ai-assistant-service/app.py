@@ -25,7 +25,7 @@ def _f(name, default):
 
 
 CONFIG = {
-    "policy_prompt_version": int(os.getenv("POLICY_PROMPT_VERSION", "3")),
+    "policy_prompt_version": int(os.getenv("POLICY_PROMPT_VERSION", "2")),
     "txn_prompt_version": int(os.getenv("TXN_PROMPT_VERSION", "1")),
     "policy": {"temperature": _f("POLICY_TEMPERATURE", "0.1"), "top_p": _f("POLICY_TOP_P", "1.0"),
                "max_tokens": int(os.getenv("POLICY_MAX_TOKENS", "2000"))},

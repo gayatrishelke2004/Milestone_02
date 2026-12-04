@@ -1,0 +1,46 @@
+digraph G {
+  graph [rankdir=TB, fontname="Helvetica", fontsize=20, labelloc=t, label="AI Assistant - Request Flow (POST /api/ai/chat)\n ", pad=0.4, nodesep=0.35, ranksep=0.4, bgcolor="white"];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=12, fillcolor="#DDEBF7", color="#2E75B6", penwidth=1.3];
+  edge [fontname="Helvetica", fontsize=10, color="#555555"];
+
+  q     [label="Customer question (JWT)", fillcolor="#F2F2F2", color="#888888"];
+  rl    [label="Per-user rate limit\n10 / min", shape=diamond, fillcolor="#FFF2CC", color="#BF9000"];
+  size  [label="Input size\n<= 300 tokens", shape=diamond, fillcolor="#FFF2CC", color="#BF9000"];
+  pii   [label="PII masking\ncard | Aadhaar | phone | email | PAN"];
+  inj   [label="Prompt injection?", shape=diamond, fillcolor="#FFF2CC", color="#BF9000"];
+  hum   [label="Asks for a human?", shape=diamond, fillcolor="#FFF2CC", color="#BF9000"];
+  scope [label="Scope check\naction / advice / off-topic?", shape=diamond, fillcolor="#FFF2CC", color="#BF9000"];
+  intent[label="About MY transactions?", shape=diamond, fillcolor="#FFF2CC", color="#BF9000"];
+
+  r429 [label="429 rate limited", fillcolor="#F8CBAD", color="#C00000"];
+  r413 [label="413 too long", fillcolor="#F8CBAD", color="#C00000"];
+  blk  [label="Blocked\n(no model call)", fillcolor="#F8CBAD", color="#C00000"];
+  esc  [label="Escalated to human", fillcolor="#F8CBAD", color="#C00000"];
+  ref  [label="Polite refusal", fillcolor="#F8CBAD", color="#C00000"];
+
+  emb  [label="Embed question\n(ada-002)", fillcolor="#FCE4D6", color="#C55A11"];
+  ret  [label="Qdrant top-k = 4\ncosine similarity", fillcolor="#FCE4D6", color="#C55A11"];
+  thr  [label="Any chunk >= 0.78?", shape=diamond, fillcolor="#FFF2CC", color="#BF9000"];
+  nf   [label="\"I could not find this in\nthe bank's documents.\"\n(no model call)", fillcolor="#E2EFDA", color="#548235"];
+  gen  [label="Prompt policy_qa/v3\n+ context -> gpt-5.1\nJSON {answer, sources, confidence}", fillcolor="#FCE4D6", color="#C55A11"];
+  val  [label="Validate JSON\ncitations must match retrieved chunks\nno source -> no answer", fillcolor="#FCE4D6", color="#C55A11"];
+
+  tools[label="Prompt transaction_explain/v1\ngpt-5.1 calls tool\nget_recent_transactions(account_id)", fillcolor="#FCE4D6", color="#C55A11"];
+  own  [label="Account owned\nby caller?", shape=diamond, fillcolor="#FFF2CC", color="#BF9000"];
+  deny [label="Tool returns\n'Access denied'", fillcolor="#F8CBAD", color="#C00000"];
+  ts   [label="transaction-service\n(with caller's own JWT)"];
+  expl [label="gpt-5.1 explains in\nplain language"];
+
+  out  [label="Mask output PII | disclaimer | low-confidence escalation\nAudit log: user, correlation ID, template version, tokens, sources, outcome\nResponse: answer + citations + usage", fillcolor="#1F4E79", fontcolor="white", color="#1F4E79"];
+
+  q -> rl; rl -> r429 [label="over"]; rl -> size [label="ok"];
+  size -> r413 [label="too long"]; size -> pii [label="ok"];
+  pii -> inj; inj -> blk [label="yes"]; inj -> hum [label="no"];
+  hum -> esc [label="yes"]; hum -> scope [label="no"];
+  scope -> ref [label="refuse"]; scope -> intent [label="ok"];
+  intent -> emb [label="no: policy Q&A"]; emb -> ret -> thr;
+  thr -> nf [label="no"]; thr -> gen [label="yes"]; gen -> val -> out;
+  intent -> tools [label="yes"]; tools -> own; own -> deny [label="no"]; own -> ts [label="yes"]; ts -> expl -> out; deny -> expl;
+  nf -> out; blk -> out; esc -> out; ref -> out;
+  {rank=same; r429 size} {rank=same; r413 pii} {rank=same; blk hum} {rank=same; esc scope} {rank=same; ref intent}
+}

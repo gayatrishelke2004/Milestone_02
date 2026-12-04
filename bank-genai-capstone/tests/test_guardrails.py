@@ -61,7 +61,8 @@ def test_scope_refuses_actions_and_advice():
 def test_scope_allows_banking_questions():
     for q in ("What are the transfer limits for NEFT?", "Explain my last three transactions",
               "What is the minimum balance for a savings account?", "How long does a card dispute take?",
-              "What is the loan eligibility age?"):
+              "What is the loan eligibility age?",
+              "How long are AI assistant conversations kept?"):
         assert g.scope_check(q) is None, q
 
 

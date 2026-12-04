@@ -67,7 +67,8 @@ BANKING_TERMS = re.compile(
     r"atm|upi|neft|rtgs|imps|minimum|penalt\w+|overdraft|rates?|tenure|eligib\w+|documents?|aadhaar|pan|fraud\w*|"
     r"complaint|nominee|forex|currency|spend\w*|spent|money|payments?|paid|customer|data|personal|consent|limit|"
     r"lock|unlock|pin|otp|net ?banking|mobile banking|cash|salary|income|cibil|credit score|collateral|repay\w*|"
-    r"foreign|exchange|remittance|insurance|closure|dormant|joint|minor|senior)\b", re.I)
+    r"foreign|exchange|remittance|insurance|closure|dormant|joint|minor|senior|retention|retain\w*|kept|stored|"
+    r"delete\w*|conversations?|chats?|assistant|records?|terms|conditions|ombudsman|grievance)\b", re.I)
 
 
 def scope_check(text: str) -> tuple[str, str] | None:

@@ -17,6 +17,8 @@ starts with one command.
 | ai-assistant-service | 8000 | Qdrant + SQLite audit volume |
 | rabbitmq / qdrant | 15672 / 6333 (UIs for the demo) | |
 
+![Architecture](docs/images/01-system-architecture.png)
+
 Docs: [use cases](docs/01-use-cases.md) - [LLM fundamentals](docs/02-llm-fundamentals.md) -
 [architecture](docs/03-architecture.md) - [RAG evidence](docs/04-rag.md) - [experiments](docs/05-experiments.md) -
 [governance](docs/06-governance.md) - [prompts](prompts/README.md)

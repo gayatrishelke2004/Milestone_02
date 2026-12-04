@@ -1,0 +1,21 @@
+digraph G {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=20, labelloc=t, label="RAG Ingestion Pipeline (Azure Blob -> Qdrant)\n ", pad=0.4, nodesep=0.5, ranksep=0.55, bgcolor="white"];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=12, fillcolor="#DDEBF7", color="#2E75B6", penwidth=1.3];
+  edge [fontname="Helvetica", fontsize=10, color="#555555"];
+  admin [label="ADMIN\nPOST /api/documents", fillcolor="#F2F2F2", color="#888888"];
+  doc   [label="document-service\nvalidate type & size\nsha256, metadata", fillcolor="#E2EFDA", color="#548235"];
+  blob  [label="Azure Blob\nbank-policies", shape=cylinder, fillcolor="#EAF4FC", color="#0078D4"];
+  etag  [label="ETag unchanged?", shape=diamond, fillcolor="#FFF2CC", color="#BF9000"];
+  skip  [label="skip\n(no duplicates)", fillcolor="#E2EFDA", color="#548235"];
+  ext   [label="Extract text per page\nPDF (pypdf) | DOCX | TXT"];
+  chk   [label="Chunk by tokens\n600 tokens, 100 overlap\n(never across pages)"];
+  emb   [label="Azure OpenAI\nembeddings (ada-002)\nbatches of 16", fillcolor="#EAF4FC", color="#0078D4"];
+  del   [label="delete old points\nof this blob"];
+  up    [label="Upsert to Qdrant\nid = uuid5(blob, chunk)\npayload: document, blob_path, page,\nchunk_id, upload_date, etag, text", fillcolor="#FCE4D6", color="#C55A11"];
+  q     [label="Qdrant\nbank_policies\n(cosine, 1536 dims)", shape=cylinder, fillcolor="#FFFFFF", color="#C55A11"];
+  admin -> doc -> blob [label=" upload"];
+  doc -> etag [label=" /internal/ingest"];
+  blob -> etag [style=dashed, label=" read"];
+  etag -> skip [label="yes"]; etag -> ext [label="no"];
+  ext -> chk -> emb -> del -> up -> q;
+}

@@ -9,7 +9,7 @@ Gateway: http://localhost:8080
 [PASS] 9. all services healthy  -- {"auth": "ok", "customers": "ok", "accounts": "ok", "transactions": "ok", "notifications": "ok", "documents": "ok", "ai": "ok"}
 [PASS] B1 protected endpoint without token -> 401  -- got 401
 [PASS] B1 protected endpoint with token -> 200
-[PASS] B2 accounts opened, number generated, balance 0  -- 502430306758
+[PASS] B2 accounts opened, number generated, balance 0  -- 500918866250
 [PASS] B3 deposit updates balance  -- 1000.00
 [PASS] B3 withdraw updates balance
 [PASS] B3 withdrawal above balance rejected with clear message  -- Insufficient funds: available balance is 900.00, requested 99999
@@ -22,14 +22,14 @@ Gateway: http://localhost:8080
 [PASS] B7 customer A reading B's statement -> 403  -- got 403
 [PASS] internal endpoints are not reachable through the gateway  -- got 404
 
-[FAIL] AI policy question answered with citation  -- AI_UNAVAILABLE (Azure OpenAI credentials not configured on the VM)
-[FAIL] AI unknown question -> safe 'not found' without guessing  -- AI_UNAVAILABLE (APIConnectionError)
-[FAIL] AI transaction explanation uses tool call  -- AI_UNAVAILABLE
+[PASS] AI policy question answered with citation  -- [{"document": "fees-and-charges.txt", "page": 1, "blob_path": "fees-and-charges.txt", "chunk_id": "fees-and-charges.txt#p1#c0", "score": 0.8257}]
+[PASS] AI unknown question -> safe 'not found' without guessing  -- I could not find this in the bank's documents.
+[PASS] AI transaction explanation uses tool call  -- [{"tool": "get_recent_transactions", "arguments": {"account_id": 4, "limit": 3}, "status": "ok", "returned": 3}]
 [PASS] AI masks card number and blocks injection
 [PASS] AI refuses to perform actions
 [PASS] AI human escalation
 [PASS] AI oversized question rejected  -- got 413
 [PASS] audit log written, no unmasked card number stored
-[PASS] token usage and cost estimate available  -- 0.0
+[PASS] token usage and cost estimate available  -- 0.2158
 
-21/24 checks passed
+24/24 checks passed

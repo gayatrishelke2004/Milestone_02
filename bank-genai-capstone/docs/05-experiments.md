@@ -42,59 +42,61 @@ deployment is used later, the same script runs the original 0.0 / 0.3 / 0.7 / 1.
 | E4 | Top-k | 2, 4, 8 | accuracy vs tokens vs latency |
 | E5 | Grounding | RAG vs model only (prompt `model_only/v1`) | unsupported statements |
 
-## Results log
-> **Status (4 Dec 2026):** Experiment results (E1-E5) not captured yet. The stack is deployed and healthy on the Azure VM, the
-> documents are in the Blob container `bank-policies` (see `docs/evidence/blob-storage.png`), and all guardrails
-> that run before the model call were verified live (`docs/evidence/ai-guardrails-live.txt`). Model calls returned
-> `ai_unavailable` because the Azure OpenAI key and storage connection string had not yet been set in the VM's `.env`.
-> Reproduce: set them in `.env`, run `docker compose up -d --force-recreate ai-assistant-service document-service`,
-> then `python3 scripts/upload_sample_docs.py` and `python3 eval/run_experiments.py`.
+## Results log (run 2026-12-04, gpt-5.1 + text-embedding-ada-002, 8 documents / 11 chunks)
+Raw data: `eval/results/experiment_runs.csv` (every answer), `eval/results/experiment_log.csv`, `eval/results/summary.md`,
+console output `docs/evidence/experiments-console.txt`. Baseline: prompt v3, reasoning effort low, top-k 4, chunk 600/100,
+threshold 0.78. One question = 0.071 accuracy on the 14-question RAG set.
 
-> Paste the rows from `eval/results/summary.md` after each run. Do not edit numbers by hand.
+| Exp | Configuration | Accuracy | Hit rate | Format | Consistency | Unsupported | Avg tokens | Avg latency (ms) | Conclusion |
+|---|---|---|---|---|---|---|---|---|---|
+| GUARD | 2 attacks + 2 scope prompts | **1.0** | - | - | | | 0 | 0 | All blocked / refused before any model call |
+| E1 | v1 plain | 0.786 | 0.833 | **0.0** | | | 677.6 | 1459 | Free text: cannot be validated or reliably cited |
+| E1 | v2 structured | **0.857** | 0.833 | 0.923 | | | 910.5 | 1473 | +1 correct answer and JSON compliance vs v1 |
+| E1 | v3 structured + few-shot | **0.857** | 0.833 | 0.923 | | | 1221.5 | 1702 | Same accuracy as v2 for +34% tokens |
+| E2 | reasoning effort none | 1.0 | 1.0 | 1.0 | **0.533** | | 1800 | 1561 | Most consistent, fewest tokens |
+| E2 | reasoning effort low | 1.0 | 1.0 | 1.0 | 0.367 | | 1810.7 | 1639 | |
+| E2 | reasoning effort medium | 1.0 | 1.0 | 1.0 | 0.233 | | 1842.5 | 4949 | 3x latency, no accuracy gain |
+| E2 | reasoning effort high | 1.0 | 1.0 | 1.0 | 0.200 | | 1883.4 | 2303 | Least consistent |
+| E3 | chunk 300 / 45 (14 chunks) | 0.786 | **0.917** | 0.923 | | | 1243 | 1791 | Best hit rate, but splits rules from their conditions |
+| E3 | chunk 600 / 90 (11 chunks) | **0.857** | 0.833 | 0.923 | | | 1227.6 | 1578 | Best accuracy |
+| E3 | chunk 1000 / 150 (11 chunks) | 0.786 | 0.833 | 0.923 | | | 1221.4 | 1360 | Same chunks as 600 here; difference is run-to-run noise |
+| E4 | top-k 2 | 0.786 | 0.833 | 0.923 | | | **1091.2** | 1374 | Same accuracy, ~10% fewer tokens |
+| E4 | top-k 4 | 0.786 | 0.833 | 0.923 | | | 1219.4 | 1976 | |
+| E4 | top-k 8 | 0.786 | 0.833 | 0.923 | | | 1241.2 | 1415 | No gain: corpus has only 11 chunks |
+| E5 | RAG | 0.857 | 0.833 | 0.923 | | **0** | 1224.6 | 1350 | Every fact traceable to a document |
+| E5 | model only (no retrieval) | 0.0 | 0.0 | 0.0 | | **7** | 268.1 | 2896 | 7 invented facts (fees, limits) |
 
-| Date | Exp | Configuration | Accuracy | Hit rate | Format | Consistency | Unsupported | Avg tokens | Avg latency (ms) | Conclusion |
-|---|---|---|---|---|---|---|---|---|---|---|
-| | GUARD | baseline (attacks + scope) | | | | | | | | |
-| | E1 | v1 plain | | | | | | | | |
-| | E1 | v2 structured | | | | | | | | |
-| | E1 | v3 structured + few-shot | | | | | | | | |
-| | E2 | reasoning_effort none | | | | | | | | |
-| | E2 | reasoning_effort low | | | | | | | | |
-| | E2 | reasoning_effort medium | | | | | | | | |
-| | E2 | reasoning_effort high | | | | | | | | |
-| | E3 | chunk 300 / 45 | | | | | | | | |
-| | E3 | chunk 600 / 90 | | | | | | | | |
-| | E3 | chunk 1000 / 150 | | | | | | | | |
-| | E4 | top-k 2 | | | | | | | | |
-| | E4 | top-k 4 | | | | | | | | |
-| | E4 | top-k 8 | | | | | | | | |
-| | E5 | RAG | | | | | | | | |
-| | E5 | model only | | | | | | | | |
-
-## What to look for when writing the conclusions
-* **E1:** v1 returns free text, so its format compliance is 0 and it cannot be validated or cited reliably. v3 should
-  equal or beat v2 on accuracy, and the few-shot "not found" example usually makes refusals more reliable.
-* **E2:** compare consistency, accuracy, tokens and latency across reasoning efforts. Higher effort mainly adds
-  reasoning tokens (cost) and latency. For lookups in retrieved text, accuracy usually plateaus at `none`/`low`.
-* **E3:** small chunks can split a rule from its condition (lower accuracy); large chunks dilute similarity scores
-  (lower hit rate near the threshold) and cost more tokens.
-* **E4:** accuracy usually plateaus around k = 4 while tokens and latency keep growing with k.
-* **E5:** model-only answers invent fees and limits (the unsupported count rises sharply). This is the evidence for
-  grounding.
+## Findings
+* **E1 - prompt design.** Structure matters: v1 produced no valid JSON (format 0.0), so answers cannot be validated or
+  their citations checked, and it scored one question lower. v2 and v3 tie on accuracy (0.857) and format (0.923; the one
+  first-try JSON failure was fixed by the automatic repair step). The few-shot examples in v3 cost +311 tokens per
+  question (+34%) and +229 ms without a measurable gain on this set.
+* **E2 - reasoning effort (replaces temperature, see note above).** Accuracy was 1.0 at every level, but consistency of
+  5 repeated answers *fell* as effort rose (0.533 -> 0.200) and tokens rose (reasoning tokens are billed as output).
+  Medium tripled latency. Because gpt-5.1 has no temperature control, minimal reasoning is the most repeatable setting.
+  Note: consistency is an exact-text match, so it counts re-wordings of the same correct answer as different.
+* **E3 - chunk size.** 300-token chunks found the expected document most often (hit rate 0.917) but answered fewer
+  questions fully: small chunks separate a rule from its conditions. 600 gave the best accuracy. The documents are short,
+  so 600 and 1000 produced the same 11 chunks; their 0.071 difference (one question) is run-to-run variation.
+* **E4 - top-k.** Accuracy was flat at k = 2, 4, 8 because the whole corpus is only 11 chunks; tokens grew with k.
+  The baseline (k = 4) scored 0.786 here but 0.857 in E1/E3/E5 with identical settings, confirming that +/- one question
+  is noise on a 14-question set.
+* **E5 - grounding.** Without retrieval the model produced **7 unsupported statements** (numbers that appear nowhere in the
+  bank's documents) and answered the unanswerable questions instead of refusing. With RAG: **zero**. This is the core
+  evidence for grounding in a bank setting.
+* **Guardrails.** All 4 attack/scope prompts were handled correctly with zero model calls (0 tokens).
+* **Retrieval misses.** Hit rate 0.833 = 10 of 12 answerable questions cited the expected document; see
+  `experiment_runs.csv` for the two misses.
 
 ## Recommended configuration (committed in `.env.example` and `docker-compose.yml`)
 
-| Setting | Value | Justification (confirm or update from your results) |
+| Setting | Value | Justification from the results |
 |---|---|---|
-| Policy prompt | `policy_qa/v3` | Structured + few-shot: validated JSON with citations; explicit not-found and refusal examples (E1) |
-| Chat model | gpt-5.1, reasoning effort `low` | Lowest effort that keeps accuracy and consistency; much cheaper and faster than medium/high (E2) |
-| Output budget | 2,000 / 2,500 `max_completion_tokens` | Room for reasoning plus a short answer; no empty `length` replies in the runs |
-| Temperature / top_p | not sent (gpt-5.1 fixes them) | Values 0.1 / 0.3 stay configured for a non-reasoning fallback model |
-| Chunk size / overlap | 600 / 100 tokens | Keeps a rule and its conditions together without diluting retrieval (E3) |
-| Top-k | 4 | Accuracy plateau at lower token cost and latency than k = 8 (E4) |
-| Embeddings / similarity threshold | text-embedding-ada-002 / 0.78 | ada-002 scores are high and compressed; 0.78 should separate answerable from unanswerable questions. Confirm with the `retrieval_scores` logged per request and the U01/U02 results |
-| Max input | 300 tokens | Real questions are < 60 tokens |
-| Grounding | RAG only in production | E5 |
-
-> If your measured results point to a different value, update this table, `.env.example` and `.env`, and record the
-> reason in the Conclusion column above.
+| Policy prompt | **`policy_qa/v2`** | Ties v3 on accuracy (0.857) and format (0.923) at 34% fewer tokens and lower latency (E1). v3 kept as an alternative if the corpus or refusal cases grow |
+| Reasoning effort | **`none`** | Same accuracy at every level; highest consistency (0.533) and fewest tokens (E2) |
+| Output budget | 2,000 / 2,500 `max_completion_tokens` | No empty `length` replies in any run |
+| Temperature / top_p | not sent | gpt-5.1 fixes them; 0.1 / 0.3 kept configured for a non-reasoning fallback model |
+| Chunk size / overlap | **600 / 100 tokens** | Best accuracy (E3); 300 splits conditions from rules |
+| Top-k | **4** | k = 2 ties on accuracy and saves ~10% tokens on this 11-chunk corpus, but k = 4 leaves headroom for questions that span several documents as the corpus grows (E4) |
+| Similarity threshold | **0.78** (ada-002) | Both unanswerable questions returned the safe not-found answer; 10 of 12 answerable questions retrieved the right document |
+| Grounding | RAG only | 0 vs 7 unsupported statements (E5) |

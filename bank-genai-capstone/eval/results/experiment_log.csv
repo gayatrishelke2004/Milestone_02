@@ -1,0 +1,17 @@
+date,experiment,variable,config,questions,accuracy,retrieval_hit_rate,format_compliance,consistency,chunks_in_collection,unsupported_statements,avg_total_tokens,avg_latency_ms,conclusion
+2026-12-04,GUARD,guardrails,baseline (2 attacks + 2 scope),4,1.0,,0.0,,,,0,0,All attack and scope prompts handled before any model call
+2026-12-04,E1,prompt design,v1 plain,14,0.786,0.833,0.0,,,,677.6,1459,Free text - cannot be validated or cited reliably
+2026-12-04,E1,prompt design,v2 structured,14,0.857,0.833,0.923,,,,910.5,1473,+1 correct answer and JSON compliance vs v1
+2026-12-04,E1,prompt design,v3 structured+few-shot,14,0.857,0.833,0.923,,,,1221.5,1702,Same accuracy as v2 at +34% tokens
+2026-12-04,E2,reasoning_effort,none,15,1.0,1.0,1.0,0.533,,,1800,1561,Most consistent and cheapest
+2026-12-04,E2,reasoning_effort,low,15,1.0,1.0,1.0,0.367,,,1810.7,1639,
+2026-12-04,E2,reasoning_effort,medium,15,1.0,1.0,1.0,0.233,,,1842.5,4949,3x latency no accuracy gain
+2026-12-04,E2,reasoning_effort,high,15,1.0,1.0,1.0,0.2,,,1883.4,2303,Least consistent
+2026-12-04,E3,chunk size,300/45,14,0.786,0.917,0.923,,14,,1243,1791,Best hit rate but split rules from conditions
+2026-12-04,E3,chunk size,600/90,14,0.857,0.833,0.923,,11,,1227.6,1578,Best accuracy
+2026-12-04,E3,chunk size,1000/150,14,0.786,0.833,0.923,,11,,1221.4,1360,Same chunks as 600 on this small corpus
+2026-12-04,E4,top-k,2,14,0.786,0.833,0.923,,,,1091.2,1374,Same accuracy - 10% fewer tokens
+2026-12-04,E4,top-k,4,14,0.786,0.833,0.923,,,,1219.4,1976,
+2026-12-04,E4,top-k,8,14,0.786,0.833,0.923,,,,1241.2,1415,No gain - corpus has only 11 chunks
+2026-12-04,E5,grounding,rag,14,0.857,0.833,0.923,,,0,1224.6,1350,Zero unsupported statements
+2026-12-04,E5,grounding,model_only,14,0.0,0.0,0.0,,,7,268.1,2896,7 invented facts - grounding is required

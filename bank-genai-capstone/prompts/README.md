@@ -6,8 +6,8 @@ Prompts are versioned assets, loaded at runtime by `ai-assistant-service`
 | Template | Version | Purpose | Output |
 |---|---|---|---|
 | `policy_qa/v1.yaml` | 1 | Plain prompt (E1 baseline) | text |
-| `policy_qa/v2.yaml` | 2 | Structured system prompt (role, tone, scope, refusal, grounding rule) | JSON |
-| `policy_qa/v3.yaml` | 3 | v2 + few-shot examples (**active**) | JSON |
+| `policy_qa/v2.yaml` | 2 | Structured system prompt (role, tone, scope, refusal, grounding rule) (**active**, chosen in E1) | JSON |
+| `policy_qa/v3.yaml` | 3 | v2 + few-shot examples | JSON |
 | `transaction_explain/v1.yaml` | 1 | Function calling with `get_recent_transactions` (**active**) | JSON |
 | `model_only/v1.yaml` | 1 | No retrieval, used only for experiment E5 | JSON |
 

@@ -36,8 +36,8 @@ A reasoning model works differently from a classic chat model:
 * `max_tokens` is replaced by **`max_completion_tokens`**, which caps reasoning *plus* answer. The caps are therefore
   higher (2,000 / 2,500) than the visible answer needs. If the budget runs out, the reply is empty (`finish_reason=length`),
   and the service logs it and returns a safe message.
-* **`reasoning_effort`** (`none`/`low`/`medium`/`high`) trades thinking depth for latency and cost. We use `low`: the
-  answer is already in the retrieved text, so deep reasoning adds cost without adding accuracy.
+* **`reasoning_effort`** (`none`/`low`/`medium`/`high`) trades thinking depth for latency and cost. Experiment E2 chose `none`:
+  accuracy was identical at every level, while `none` gave the most consistent answers and the fewest tokens.
 * The API version must be a 2025 one (`2025-04-01-preview`).
 
 | Item | Where | Value / behaviour |
@@ -45,7 +45,7 @@ A reasoning model works differently from a classic chat model:
 | Token usage per call | `llm.py` -> log line `llm_call` with `prompt_tokens`, `completion_tokens`, `reasoning_tokens`, `total_tokens` from `response.usage`; embedding tokens too | Summed per request, returned in the API response (`usage`), stored in the audit log |
 | Max input size | `AI_MAX_INPUT_TOKENS=300`, `AI_MAX_INPUT_CHARS=2000` | Larger questions are **rejected** with HTTP 413 and a clear message. 300 tokens is ~220 words: plenty for a real question, and it blocks prompt-stuffing and runaway cost |
 | Output budget | `POLICY_MAX_TOKENS=2000`, `TXN_MAX_TOKENS=2500` (sent as `max_completion_tokens`) | Covers low-effort reasoning plus a short answer (the template asks for at most 4 sentences) |
-| Reasoning effort | `AI_REASONING_EFFORT=low` | Policy answers are lookups in retrieved text; low effort keeps latency and cost down (see E2) |
+| Reasoning effort | `AI_REASONING_EFFORT=none` | Policy answers are lookups in retrieved text; E2 showed equal accuracy at all levels and the best consistency at `none` |
 | Temperature / top_p | `POLICY_TEMPERATURE=0.1`, `TXN_TEMPERATURE=0.3`, `*_TOP_P=1.0` | **Not sent to gpt-5.1** (the model rejects them). They apply automatically if the deployment is switched to a non-reasoning model: low temperature for repeatable policy answers, slightly higher for natural transaction wording |
 | Determinism | prompt + JSON mode + grounding | With no temperature control, consistency comes from the structured prompt, few-shot examples, JSON output and grounding checks (measured in E2) |
 | Retrieval | `AI_TOP_K=4`, `AI_SIMILARITY_THRESHOLD=0.78`, chunks 600 / 100 overlap | ada-002 gives high, compressed cosine scores (unrelated text often 0.70-0.76), so the threshold is much higher than for text-embedding-3 models. Tune it from the `retrieval_scores` logged with each request |
@@ -75,16 +75,21 @@ why reasoning effort is kept low. Not-found and blocked questions cost almost no
 called.
 
 The measured figures come from `GET /api/ai/usage` after running the evaluation.
-> **Status (4 Dec 2026):** The measured cost per 1,000 questions is not captured yet. The stack is deployed and healthy on the Azure VM, the
-> documents are in the Blob container `bank-policies` (see `docs/evidence/blob-storage.png`), and all guardrails
-> that run before the model call were verified live (`docs/evidence/ai-guardrails-live.txt`). Model calls returned
-> `ai_unavailable` because the Azure OpenAI key and storage connection string had not yet been set in the VM's `.env`.
-> Reproduce: set them in `.env`, run `docker compose up -d --force-recreate ai-assistant-service document-service`,
-> then `python3 scripts/upload_sample_docs.py` and `python3 eval/run_experiments.py`.
 
-| Measured from token logs (fill in after running eval) | Value |
+
+**Measured** from the audit log after the smoke test and experiments on 2026-12-04 (`docs/evidence/usage-and-cost.json`,
+per-call lines in `docs/evidence/token-usage-logs.txt`):
+
+| Measured from token logs | Value |
 |---|---|
-| Questions in audit log | |
-| Avg prompt / completion / embedding tokens per question | |
-| Prices used (USD per 1M: input / output / embedding) | |
-| **Estimated cost per 1,000 questions (USD)** | |
+| Questions in audit log | 255 (195 called the chat model; 60 were answered by guardrails or not-found without a chat call) |
+| Outcomes | passed 165, not_found 28, out_of_scope 20, ungrounded_experiment 13, blocked_injection 9, escalated 3, rejected_too_long 2, ai_unavailable 15 (before the key was configured) |
+| Total tokens | prompt 256,036; completion 19,014 (incl. reasoning); embedding 2,473 |
+| Avg tokens per question | prompt 1,004.1; completion 74.6; embedding 9.7 |
+| Prices used (USD per 1M: input / output / embedding) | 1.25 / 10.00 / 0.10 (placeholders - confirm on the Azure pricing page) |
+| Total cost of all runs | USD 0.51 |
+| **Estimated cost per 1,000 questions** | **USD 2.00** (all questions); USD 2.62 per 1,000 questions that reach the chat model |
+
+Prompt tokens are 93% of the volume but output tokens cost 8x more per token, so the two contribute roughly
+USD 1.26 and USD 0.75 per 1,000 questions. Guardrail refusals and not-found answers cost almost nothing, which lowers
+the average. If the confirmed gpt-5.1 price differs, the estimate scales linearly with the new prices.

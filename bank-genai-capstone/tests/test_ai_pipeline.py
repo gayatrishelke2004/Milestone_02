@@ -83,7 +83,7 @@ def test_rag_answer_with_valid_citation(monkeypatch, fakes):
     r = ask("What is the cheque bounce charge?")
     assert r["guardrail"]["outcome"] == "passed"
     assert r["sources"][0]["document"] == "fees-and-charges.txt" and r["sources"][0]["page"] == 1
-    assert r["usage"]["total_tokens"] == 120 and r["prompt_template"] == "policy_qa/v3"
+    assert r["usage"]["total_tokens"] == 120 and r["prompt_template"] == f"policy_qa/v{ai.CONFIG['policy_prompt_version']}"
     assert "not financial advice" in r["disclaimer"]
     # context reached the model, question passed through
     assert "Cheque bounce charge is Rs 500" in fakes["messages"][0][-1]["content"]

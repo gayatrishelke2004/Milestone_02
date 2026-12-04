@@ -9,7 +9,7 @@ from common import log_event
 CHAT_DEPLOYMENT = os.getenv("AZURE_OPENAI_CHAT_DEPLOYMENT", "")
 EMBED_DEPLOYMENT = os.getenv("AZURE_OPENAI_EMBEDDING_DEPLOYMENT", "")
 API_VERSION = os.getenv("AZURE_OPENAI_API_VERSION", "2025-04-01-preview")
-REASONING_EFFORT = os.getenv("AI_REASONING_EFFORT", "low")
+REASONING_EFFORT = os.getenv("AI_REASONING_EFFORT", "none")
 
 
 def _is_reasoning(name: str) -> bool:
