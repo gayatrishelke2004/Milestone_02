@@ -1,0 +1,18 @@
+GUARD baseline                     {'questions': 4, 'accuracy': 1.0, 'retrieval_hit_rate': None, 'format_compliance': 0.0, 'avg_total_tokens': 0, 'avg_latency_ms': 0}
+E1 v1 plain                     {'questions': 14, 'accuracy': 0.786, 'retrieval_hit_rate': 0.833, 'format_compliance': 0.0, 'avg_total_tokens': 677.6, 'avg_latency_ms': 1459}
+E1 v2 structured                {'questions': 14, 'accuracy': 0.857, 'retrieval_hit_rate': 0.833, 'format_compliance': 0.923, 'avg_total_tokens': 910.5, 'avg_latency_ms': 1473}
+E1 v3 structured+few-shot       {'questions': 14, 'accuracy': 0.857, 'retrieval_hit_rate': 0.833, 'format_compliance': 0.923, 'avg_total_tokens': 1221.5, 'avg_latency_ms': 1702}
+E2 reasoning_effort=none        {'questions': 15, 'accuracy': 1.0, 'retrieval_hit_rate': 1.0, 'format_compliance': 1.0, 'avg_total_tokens': 1800, 'avg_latency_ms': 1561, 'consistency': 0.533}
+E2 reasoning_effort=low         {'questions': 15, 'accuracy': 1.0, 'retrieval_hit_rate': 1.0, 'format_compliance': 1.0, 'avg_total_tokens': 1810.7, 'avg_latency_ms': 1639, 'consistency': 0.367}
+E2 reasoning_effort=medium      {'questions': 15, 'accuracy': 1.0, 'retrieval_hit_rate': 1.0, 'format_compliance': 1.0, 'avg_total_tokens': 1842.5, 'avg_latency_ms': 4949, 'consistency': 0.233}
+E2 reasoning_effort=high        {'questions': 15, 'accuracy': 1.0, 'retrieval_hit_rate': 1.0, 'format_compliance': 1.0, 'avg_total_tokens': 1883.4, 'avg_latency_ms': 2303, 'consistency': 0.2}
+E3 chunk=300 overlap=45         {'questions': 14, 'accuracy': 0.786, 'retrieval_hit_rate': 0.917, 'format_compliance': 0.923, 'avg_total_tokens': 1243, 'avg_latency_ms': 1791, 'chunks_in_collection': 14}
+E3 chunk=600 overlap=90         {'questions': 14, 'accuracy': 0.857, 'retrieval_hit_rate': 0.833, 'format_compliance': 0.923, 'avg_total_tokens': 1227.6, 'avg_latency_ms': 1578, 'chunks_in_collection': 11}
+E3 chunk=1000 overlap=150       {'questions': 14, 'accuracy': 0.786, 'retrieval_hit_rate': 0.833, 'format_compliance': 0.923, 'avg_total_tokens': 1221.4, 'avg_latency_ms': 1360, 'chunks_in_collection': 11}
+E4 top_k=2                      {'questions': 14, 'accuracy': 0.786, 'retrieval_hit_rate': 0.833, 'format_compliance': 0.923, 'avg_total_tokens': 1091.2, 'avg_latency_ms': 1374}
+E4 top_k=4                      {'questions': 14, 'accuracy': 0.786, 'retrieval_hit_rate': 0.833, 'format_compliance': 0.923, 'avg_total_tokens': 1219.4, 'avg_latency_ms': 1976}
+E4 top_k=8                      {'questions': 14, 'accuracy': 0.786, 'retrieval_hit_rate': 0.833, 'format_compliance': 0.923, 'avg_total_tokens': 1241.2, 'avg_latency_ms': 1415}
+E5 rag                          {'questions': 14, 'accuracy': 0.857, 'retrieval_hit_rate': 0.833, 'format_compliance': 0.923, 'avg_total_tokens': 1224.6, 'avg_latency_ms': 1350, 'unsupported_statements': 0}
+E5 model_only                   {'questions': 14, 'accuracy': 0.0, 'retrieval_hit_rate': 0.0, 'format_compliance': 0.0, 'avg_total_tokens': 268.1, 'avg_latency_ms': 2896, 'unsupported_statements': 7}
+
+Wrote /home/azureuser/Milestone_02/bank-genai-capstone/eval/results/experiment_runs.csv, experiment_log.csv and summary.md

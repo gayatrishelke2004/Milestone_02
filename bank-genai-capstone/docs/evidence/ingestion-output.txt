@@ -1,0 +1,58 @@
+card-dispute-procedure.txt               http=201 blob=replaced ingest=indexed chunks=1
+checking-account.txt                     http=201 blob=replaced ingest=indexed chunks=1
+fees-and-charges.txt                     http=201 blob=replaced ingest=indexed chunks=1
+fraud-controls.txt                       http=201 blob=replaced ingest=indexed chunks=1
+kyc-policy.txt                           http=201 blob=replaced ingest=indexed chunks=1
+loan-eligibility-policy.pdf              http=201 blob=replaced ingest=indexed chunks=2
+privacy-policy.docx                      http=201 blob=replaced ingest=indexed chunks=2
+savings-account-terms.txt                http=201 blob=replaced ingest=indexed chunks=2
+
+Vector DB: {
+  "collection": "bank_policies",
+  "exists": true,
+  "points": 11,
+  "vector_size": 1536,
+  "distance": "Cosine",
+  "documents": {
+    "checking-account.txt": {
+      "chunks": 1,
+      "upload_date": "2026-12-04T13:20:36.158594+00:00",
+      "indexed_at": "2026-12-04T13:20:36.365675+00:00"
+    },
+    "loan-eligibility-policy.pdf": {
+      "chunks": 2,
+      "upload_date": "2026-12-04T13:20:37.515293+00:00",
+      "indexed_at": "2026-12-04T13:20:37.793612+00:00"
+    },
+    "privacy-policy.docx": {
+      "chunks": 2,
+      "upload_date": "2026-12-04T13:20:37.868573+00:00",
+      "indexed_at": "2026-12-04T13:20:38.122335+00:00"
+    },
+    "savings-account-terms.txt": {
+      "chunks": 2,
+      "upload_date": "2026-12-04T13:20:38.205609+00:00",
+      "indexed_at": "2026-12-04T13:20:38.489208+00:00"
+    },
+    "card-dispute-procedure.txt": {
+      "chunks": 1,
+      "upload_date": "2026-12-04T13:20:34.378217+00:00",
+      "indexed_at": "2026-12-04T13:20:36.086086+00:00"
+    },
+    "kyc-policy.txt": {
+      "chunks": 1,
+      "upload_date": "2026-12-04T13:20:37.189876+00:00",
+      "indexed_at": "2026-12-04T13:20:37.422729+00:00"
+    },
+    "fraud-controls.txt": {
+      "chunks": 1,
+      "upload_date": "2026-12-04T13:20:36.830878+00:00",
+      "indexed_at": "2026-12-04T13:20:37.044711+00:00"
+    },
+    "fees-and-charges.txt": {
+      "chunks": 1,
+      "upload_date": "2026-12-04T13:20:36.461429+00:00",
+      "indexed_at": "2026-12-04T13:20:36.751719+00:00"
+    }
+  }
+}

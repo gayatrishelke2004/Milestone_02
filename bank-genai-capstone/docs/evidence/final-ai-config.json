@@ -1,0 +1,50 @@
+{
+    "config": {
+        "policy_prompt_version": 3,
+        "txn_prompt_version": 1,
+        "policy": {
+            "temperature": 0.1,
+            "top_p": 1.0,
+            "max_tokens": 2000
+        },
+        "transactions": {
+            "temperature": 0.3,
+            "top_p": 1.0,
+            "max_tokens": 2500
+        },
+        "top_k": 4,
+        "similarity_threshold": 0.78,
+        "chunk_tokens": 600,
+        "chunk_overlap": 100,
+        "collection": "bank_policies",
+        "max_input_tokens": 300,
+        "max_input_chars": 2000,
+        "rate_limit_per_minute": 10,
+        "escalation_confidence": 0.5,
+        "chat_deployment": "gpt-5.1",
+        "embedding_deployment": "text-embedding-ada-002",
+        "reasoning_model": true,
+        "reasoning_effort": "low",
+        "sampling_note": "temperature/top_p are fixed by the reasoning model and not sent; max_tokens is sent as max_completion_tokens (includes reasoning tokens)",
+        "api_version": "2025-04-01-preview",
+        "tokenizer": "o200k_base"
+    },
+    "prompt_templates": {
+        "model_only": [
+            1
+        ],
+        "policy_qa": [
+            1,
+            2,
+            3
+        ],
+        "transaction_explain": [
+            1
+        ]
+    },
+    "prices_usd": {
+        "input_per_1m": 1.25,
+        "output_per_1m": 10.0,
+        "embedding_per_1m": 0.1
+    }
+}

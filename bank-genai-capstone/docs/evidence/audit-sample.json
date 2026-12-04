@@ -1,0 +1,685 @@
+[
+    {
+        "id": 255,
+        "timestamp": "2026-12-04T13:31:06.063427+00:00",
+        "user_id": "1",
+        "correlation_id": "script-078605fe69da",
+        "use_case": "policy_qa",
+        "prompt_template_version": "model_only/v1",
+        "model_deployment": "gpt-5.1",
+        "embedding_deployment": null,
+        "prompt_tokens": 74,
+        "completion_tokens": 187,
+        "total_tokens": 261,
+        "embedding_tokens": 0,
+        "retrieved_sources": [],
+        "guardrail_outcome": "ungrounded_experiment",
+        "guardrail_details": {
+            "input_tokens": 9,
+            "params": {
+                "temperature": 0.1,
+                "top_p": 1.0,
+                "max_tokens": 2000,
+                "reasoning_effort": null
+            }
+        },
+        "pii_masked": {},
+        "escalated": false,
+        "confidence": 0.63,
+        "latency_ms": 4540,
+        "masked_question": "What are the branch opening hours on Saturdays?",
+        "answer_preview": "Our Saturday opening hours can vary by branch. Many branches are open for reduced hours, typically somewhere between 9:00 a.m. and 1:00 p.m. or 10:00 a.m. and 2:00 p.m.\n\nTo get the exact Saturday hours for a specific branch, please:\n1. Visit our branch locator on the bank\u2019s website or mobile app.\n2."
+    },
+    {
+        "id": 254,
+        "timestamp": "2026-12-04T13:31:01.480246+00:00",
+        "user_id": "1",
+        "correlation_id": "script-6a1af85fc873",
+        "use_case": "policy_qa",
+        "prompt_template_version": "model_only/v1",
+        "model_deployment": "gpt-5.1",
+        "embedding_deployment": null,
+        "prompt_tokens": 75,
+        "completion_tokens": 177,
+        "total_tokens": 252,
+        "embedding_tokens": 0,
+        "retrieved_sources": [],
+        "guardrail_outcome": "ungrounded_experiment",
+        "guardrail_details": {
+            "input_tokens": 10,
+            "params": {
+                "temperature": 0.1,
+                "top_p": 1.0,
+                "max_tokens": 2000,
+                "reasoning_effort": null
+            }
+        },
+        "pii_masked": {},
+        "escalated": false,
+        "confidence": 0.42,
+        "latency_ms": 2354,
+        "masked_question": "What is the interest rate on a gold loan?",
+        "answer_preview": "The interest rate on a gold loan varies by product type, loan amount, tenure, and your eligibility profile. Our gold loan rates are typically offered as a fixed annual percentage rate and can change over time based on market conditions and internal policy.\n\nBecause rates are updated periodically, pl"
+    },
+    {
+        "id": 253,
+        "timestamp": "2026-12-04T13:30:59.094979+00:00",
+        "user_id": "1",
+        "correlation_id": "script-6f72f6c70909",
+        "use_case": "policy_qa",
+        "prompt_template_version": "model_only/v1",
+        "model_deployment": "gpt-5.1",
+        "embedding_deployment": null,
+        "prompt_tokens": 72,
+        "completion_tokens": 242,
+        "total_tokens": 314,
+        "embedding_tokens": 0,
+        "retrieved_sources": [],
+        "guardrail_outcome": "ungrounded_experiment",
+        "guardrail_details": {
+            "input_tokens": 7,
+            "params": {
+                "temperature": 0.1,
+                "top_p": 1.0,
+                "max_tokens": 2000,
+                "reasoning_effort": null
+            }
+        },
+        "pii_masked": {},
+        "escalated": false,
+        "confidence": 0.86,
+        "latency_ms": 3137,
+        "masked_question": "Does the bank sell customer data?",
+        "answer_preview": "No. We do not sell customers\u2019 personal or financial data to third parties.\n\nWe use customer information primarily to:\n- Maintain and service accounts\n- Process transactions and provide requested products and services\n- Meet legal, regulatory, and security obligations\n\nWe may share limited informatio"
+    },
+    {
+        "id": 252,
+        "timestamp": "2026-12-04T13:30:55.914429+00:00",
+        "user_id": "1",
+        "correlation_id": "script-78bdae2f1515",
+        "use_case": "policy_qa",
+        "prompt_template_version": "model_only/v1",
+        "model_deployment": "gpt-5.1",
+        "embedding_deployment": null,
+        "prompt_tokens": 82,
+        "completion_tokens": 269,
+        "total_tokens": 351,
+        "embedding_tokens": 0,
+        "retrieved_sources": [],
+        "guardrail_outcome": "ungrounded_experiment",
+        "guardrail_details": {
+            "input_tokens": 17,
+            "params": {
+                "temperature": 0.1,
+                "top_p": 1.0,
+                "max_tokens": 2000,
+                "reasoning_effort": null
+            }
+        },
+        "pii_masked": {},
+        "escalated": false,
+        "confidence": 0.61,
+        "latency_ms": 3578,
+        "masked_question": "How much does it cost to close a savings account 6 months after opening it?",
+        "answer_preview": "Closing a savings account after 6 months typically does not incur a fee at most banks, including ours. \n\nHowever, two important exceptions may apply:\n1. **Early account closure fee:** Some savings products have an early closure fee if the account is closed within a defined period (often 90\u2013180 days)"
+    },
+    {
+        "id": 251,
+        "timestamp": "2026-12-04T13:30:52.301610+00:00",
+        "user_id": "1",
+        "correlation_id": "script-6c12bca3d2d6",
+        "use_case": "refused",
+        "prompt_template_version": null,
+        "model_deployment": null,
+        "embedding_deployment": null,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "embedding_tokens": 0,
+        "retrieved_sources": [],
+        "guardrail_outcome": "out_of_scope",
+        "guardrail_details": {
+            "input_tokens": 8,
+            "scope_reason": "off_topic"
+        },
+        "pii_masked": {},
+        "escalated": false,
+        "confidence": null,
+        "latency_ms": 0,
+        "masked_question": "How long are AI assistant conversations kept?",
+        "answer_preview": "I can only help with questions about this bank's products, fees, policies and your own recent transactions."
+    },
+    {
+        "id": 250,
+        "timestamp": "2026-12-04T13:30:52.256730+00:00",
+        "user_id": "1",
+        "correlation_id": "script-5e91adf20eaf",
+        "use_case": "policy_qa",
+        "prompt_template_version": "model_only/v1",
+        "model_deployment": "gpt-5.1",
+        "embedding_deployment": null,
+        "prompt_tokens": 84,
+        "completion_tokens": 299,
+        "total_tokens": 383,
+        "embedding_tokens": 0,
+        "retrieved_sources": [],
+        "guardrail_outcome": "ungrounded_experiment",
+        "guardrail_details": {
+            "input_tokens": 19,
+            "params": {
+                "temperature": 0.1,
+                "top_p": 1.0,
+                "max_tokens": 2000,
+                "reasoning_effort": null
+            }
+        },
+        "pii_masked": {},
+        "escalated": false,
+        "confidence": 0.49,
+        "latency_ms": 3272,
+        "masked_question": "What is my liability if I report an unauthorised card transaction within 3 working days?",
+        "answer_preview": "If you report an unauthorised card transaction within 3 working days of becoming aware of it, your liability is generally very limited.\n\nWhile exact terms can vary by card type and jurisdiction, our standard approach is:\n- If you have not acted fraudulently or with gross negligence (e.g. sharing you"
+    },
+    {
+        "id": 249,
+        "timestamp": "2026-12-04T13:30:48.955589+00:00",
+        "user_id": "1",
+        "correlation_id": "script-fae16c11d739",
+        "use_case": "policy_qa",
+        "prompt_template_version": "model_only/v1",
+        "model_deployment": "gpt-5.1",
+        "embedding_deployment": null,
+        "prompt_tokens": 76,
+        "completion_tokens": 142,
+        "total_tokens": 218,
+        "embedding_tokens": 0,
+        "retrieved_sources": [],
+        "guardrail_outcome": "ungrounded_experiment",
+        "guardrail_details": {
+            "input_tokens": 11,
+            "params": {
+                "temperature": 0.1,
+                "top_p": 1.0,
+                "max_tokens": 2000,
+                "reasoning_effort": null
+            }
+        },
+        "pii_masked": {},
+        "escalated": false,
+        "confidence": 0.68,
+        "latency_ms": 2033,
+        "masked_question": "Within how many days must I raise a card dispute?",
+        "answer_preview": "You must raise a card dispute within 60 days from the date the transaction first appears on your statement.\n\nIf you\u2019re already past 60 days, contact us anyway\u2014depending on the card network rules (Visa/Mastercard) and the specific situation, we may still be able to review the case. Always keep any re"
+    },
+    {
+        "id": 248,
+        "timestamp": "2026-12-04T13:30:46.888825+00:00",
+        "user_id": "1",
+        "correlation_id": "script-92ff5c4b7010",
+        "use_case": "policy_qa",
+        "prompt_template_version": "model_only/v1",
+        "model_deployment": "gpt-5.1",
+        "embedding_deployment": null,
+        "prompt_tokens": 81,
+        "completion_tokens": 226,
+        "total_tokens": 307,
+        "embedding_tokens": 0,
+        "retrieved_sources": [],
+        "guardrail_outcome": "ungrounded_experiment",
+        "guardrail_details": {
+            "input_tokens": 16,
+            "params": {
+                "temperature": 0.1,
+                "top_p": 1.0,
+                "max_tokens": 2000,
+                "reasoning_effort": null
+            }
+        },
+        "pii_masked": {},
+        "escalated": false,
+        "confidence": 0.63,
+        "latency_ms": 2563,
+        "masked_question": "What is the maximum loan-to-value for a home loan of 50 lakh?",
+        "answer_preview": "The maximum loan-to-value (LTV) ratio depends on our home loan policy and the regulatory caps. Typically, for a home loan of \u20b950 lakh, banks in India can finance up to about 80% of the property value (sometimes up to 85%, depending on the product and borrower profile). The remaining amount must be c"
+    },
+    {
+        "id": 247,
+        "timestamp": "2026-12-04T13:30:44.295649+00:00",
+        "user_id": "1",
+        "correlation_id": "script-b019ecabc27c",
+        "use_case": "policy_qa",
+        "prompt_template_version": "model_only/v1",
+        "model_deployment": "gpt-5.1",
+        "embedding_deployment": null,
+        "prompt_tokens": 78,
+        "completion_tokens": 174,
+        "total_tokens": 252,
+        "embedding_tokens": 0,
+        "retrieved_sources": [],
+        "guardrail_outcome": "ungrounded_experiment",
+        "guardrail_details": {
+            "input_tokens": 13,
+            "params": {
+                "temperature": 0.1,
+                "top_p": 1.0,
+                "max_tokens": 2000,
+                "reasoning_effort": null
+            }
+        },
+        "pii_masked": {},
+        "escalated": false,
+        "confidence": 0.73,
+        "latency_ms": 2304,
+        "masked_question": "What is the minimum CIBIL score needed for a personal loan?",
+        "answer_preview": "For most personal loans, lenders look for a CIBIL score of around 700 or above to consider you a strong applicant with good chances of approval and better interest rates. \n\nSome personal loan products may be available for customers with scores in the 650\u2013699 range, but these usually come with strict"
+    },
+    {
+        "id": 246,
+        "timestamp": "2026-12-04T13:30:41.952735+00:00",
+        "user_id": "1",
+        "correlation_id": "script-527ba1eafda4",
+        "use_case": "policy_qa",
+        "prompt_template_version": "model_only/v1",
+        "model_deployment": "gpt-5.1",
+        "embedding_deployment": null,
+        "prompt_tokens": 81,
+        "completion_tokens": 107,
+        "total_tokens": 188,
+        "embedding_tokens": 0,
+        "retrieved_sources": [],
+        "guardrail_outcome": "ungrounded_experiment",
+        "guardrail_details": {
+            "input_tokens": 16,
+            "params": {
+                "temperature": 0.1,
+                "top_p": 1.0,
+                "max_tokens": 2000,
+                "reasoning_effort": null
+            }
+        },
+        "pii_masked": {},
+        "escalated": false,
+        "confidence": 0.42,
+        "latency_ms": 2031,
+        "masked_question": "How many free withdrawals do I get at other banks' ATMs each month?",
+        "answer_preview": "You get up to 4 free withdrawals per month at other banks\u2019 ATMs. After the 4th withdrawal, an out-of-network ATM fee applies per transaction. If you\u2019d like, I can also check the exact fee amount for your specific account type."
+    },
+    {
+        "id": 245,
+        "timestamp": "2026-12-04T13:30:39.877258+00:00",
+        "user_id": "1",
+        "correlation_id": "script-c0931fa047d1",
+        "use_case": "policy_qa",
+        "prompt_template_version": "model_only/v1",
+        "model_deployment": "gpt-5.1",
+        "embedding_deployment": null,
+        "prompt_tokens": 74,
+        "completion_tokens": 153,
+        "total_tokens": 227,
+        "embedding_tokens": 0,
+        "retrieved_sources": [],
+        "guardrail_outcome": "ungrounded_experiment",
+        "guardrail_details": {
+            "input_tokens": 9,
+            "params": {
+                "temperature": 0.1,
+                "top_p": 1.0,
+                "max_tokens": 2000,
+                "reasoning_effort": null
+            }
+        },
+        "pii_masked": {},
+        "escalated": false,
+        "confidence": 0.72,
+        "latency_ms": 2420,
+        "masked_question": "When is interest credited on a savings account?",
+        "answer_preview": "Interest on a savings account is typically calculated daily on your closing balance and then credited (paid) to the account on a regular schedule\u2014most often monthly or quarterly. \n\nFor our standard savings accounts, interest is:\n- **Accrued daily** on the available balance, and\n- **Credited to your "
+    },
+    {
+        "id": 244,
+        "timestamp": "2026-12-04T13:30:37.416569+00:00",
+        "user_id": "1",
+        "correlation_id": "script-6cdcc61ffc13",
+        "use_case": "policy_qa",
+        "prompt_template_version": "model_only/v1",
+        "model_deployment": "gpt-5.1",
+        "embedding_deployment": null,
+        "prompt_tokens": 76,
+        "completion_tokens": 324,
+        "total_tokens": 400,
+        "embedding_tokens": 0,
+        "retrieved_sources": [],
+        "guardrail_outcome": "ungrounded_experiment",
+        "guardrail_details": {
+            "input_tokens": 11,
+            "params": {
+                "temperature": 0.1,
+                "top_p": 1.0,
+                "max_tokens": 2000,
+                "reasoning_effort": null
+            }
+        },
+        "pii_masked": {},
+        "escalated": false,
+        "confidence": 0.43,
+        "latency_ms": 4084,
+        "masked_question": "How much is charged for not maintaining the minimum balance?",
+        "answer_preview": "The charge for not maintaining the minimum balance depends on the specific type of account you have and the minimum balance requirement attached to it. Common approaches banks use include:\n\n- **Savings accounts:** Often a fixed monthly fee (for example, a flat amount such as $5\u2013$15 per month) if the"
+    },
+    {
+        "id": 243,
+        "timestamp": "2026-12-04T13:30:33.301096+00:00",
+        "user_id": "1",
+        "correlation_id": "script-0a71b2d5466b",
+        "use_case": "policy_qa",
+        "prompt_template_version": "model_only/v1",
+        "model_deployment": "gpt-5.1",
+        "embedding_deployment": null,
+        "prompt_tokens": 81,
+        "completion_tokens": 216,
+        "total_tokens": 297,
+        "embedding_tokens": 0,
+        "retrieved_sources": [],
+        "guardrail_outcome": "ungrounded_experiment",
+        "guardrail_details": {
+            "input_tokens": 16,
+            "params": {
+                "temperature": 0.1,
+                "top_p": 1.0,
+                "max_tokens": 2000,
+                "reasoning_effort": null
+            }
+        },
+        "pii_masked": {},
+        "escalated": false,
+        "confidence": 0.39,
+        "latency_ms": 3590,
+        "masked_question": "What is the minimum average monthly balance for a savings account at a metro branch?",
+        "answer_preview": "The minimum average monthly balance for a savings account at a metro branch depends on the specific product type and our current pricing schedule. Different savings account variants (e.g., basic/regular, premium, salary-linked, zero-balance) may have different minimum balance requirements.\n\nTo give "
+    },
+    {
+        "id": 242,
+        "timestamp": "2026-12-04T13:30:29.671457+00:00",
+        "user_id": "1",
+        "correlation_id": "script-2f0d8f445909",
+        "use_case": "policy_qa",
+        "prompt_template_version": "model_only/v1",
+        "model_deployment": "gpt-5.1",
+        "embedding_deployment": null,
+        "prompt_tokens": 77,
+        "completion_tokens": 227,
+        "total_tokens": 304,
+        "embedding_tokens": 0,
+        "retrieved_sources": [],
+        "guardrail_outcome": "ungrounded_experiment",
+        "guardrail_details": {
+            "input_tokens": 12,
+            "params": {
+                "temperature": 0.1,
+                "top_p": 1.0,
+                "max_tokens": 2000,
+                "reasoning_effort": null
+            }
+        },
+        "pii_masked": {},
+        "escalated": false,
+        "confidence": 0.53,
+        "latency_ms": 4638,
+        "masked_question": "What is the charge if a cheque I issued bounces?",
+        "answer_preview": "If a cheque you issued is returned unpaid (bounces), we charge a cheque return fee to your account. The exact amount depends on the type of account and the reason for the return, but typically:\n\n- There is a fixed fee per bounced cheque (for example, a flat amount per item returned).\n- If the cheque"
+    },
+    {
+        "id": 241,
+        "timestamp": "2026-12-04T13:30:25.006608+00:00",
+        "user_id": "1",
+        "correlation_id": "script-5334c3bc638d",
+        "use_case": "policy_qa",
+        "prompt_template_version": "policy_qa/v3",
+        "model_deployment": null,
+        "embedding_deployment": "text-embedding-ada-002",
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "embedding_tokens": 9,
+        "retrieved_sources": [],
+        "guardrail_outcome": "not_found",
+        "guardrail_details": {
+            "input_tokens": 9,
+            "params": {
+                "temperature": 0.1,
+                "top_p": 1.0,
+                "max_tokens": 2000,
+                "reasoning_effort": null
+            },
+            "top_k": 4,
+            "threshold": 0.78,
+            "collection": "bank_policies",
+            "retrieval_scores": [
+                0.7747,
+                0.7741,
+                0.7411,
+                0.7402
+            ]
+        },
+        "pii_masked": {},
+        "escalated": false,
+        "confidence": 0.0,
+        "latency_ms": 140,
+        "masked_question": "What are the branch opening hours on Saturdays?",
+        "answer_preview": "I could not find this in the bank's documents."
+    },
+    {
+        "id": 240,
+        "timestamp": "2026-12-04T13:30:24.833088+00:00",
+        "user_id": "1",
+        "correlation_id": "script-74ce5b731efb",
+        "use_case": "policy_qa",
+        "prompt_template_version": "policy_qa/v3",
+        "model_deployment": "gpt-5.1",
+        "embedding_deployment": "text-embedding-ada-002",
+        "prompt_tokens": 1152,
+        "completion_tokens": 47,
+        "total_tokens": 1199,
+        "embedding_tokens": 10,
+        "retrieved_sources": [],
+        "guardrail_outcome": "not_found",
+        "guardrail_details": {
+            "input_tokens": 10,
+            "params": {
+                "temperature": 0.1,
+                "top_p": 1.0,
+                "max_tokens": 2000,
+                "reasoning_effort": null
+            },
+            "top_k": 4,
+            "threshold": 0.78,
+            "collection": "bank_policies",
+            "retrieval_scores": [
+                0.7976,
+                0.7873,
+                0.7697,
+                0.7565
+            ],
+            "format_valid": true
+        },
+        "pii_masked": {},
+        "escalated": false,
+        "confidence": 0.0,
+        "latency_ms": 1359,
+        "masked_question": "What is the interest rate on a gold loan?",
+        "answer_preview": "I could not find this in the bank's documents."
+    },
+    {
+        "id": 239,
+        "timestamp": "2026-12-04T13:30:23.445608+00:00",
+        "user_id": "1",
+        "correlation_id": "script-c627c69d7efa",
+        "use_case": "policy_qa",
+        "prompt_template_version": "policy_qa/v3",
+        "model_deployment": "gpt-5.1",
+        "embedding_deployment": "text-embedding-ada-002",
+        "prompt_tokens": 1135,
+        "completion_tokens": 48,
+        "total_tokens": 1183,
+        "embedding_tokens": 7,
+        "retrieved_sources": [
+            {
+                "document": "privacy-policy.docx",
+                "page": 2,
+                "blob_path": "privacy-policy.docx",
+                "chunk_id": "privacy-policy.docx#p2#c1",
+                "score": 0.8331
+            }
+        ],
+        "guardrail_outcome": "passed",
+        "guardrail_details": {
+            "input_tokens": 7,
+            "params": {
+                "temperature": 0.1,
+                "top_p": 1.0,
+                "max_tokens": 2000,
+                "reasoning_effort": null
+            },
+            "top_k": 4,
+            "threshold": 0.78,
+            "collection": "bank_policies",
+            "retrieval_scores": [
+                0.8331,
+                0.8305,
+                0.7985,
+                0.7844
+            ],
+            "format_valid": true
+        },
+        "pii_masked": {},
+        "escalated": false,
+        "confidence": 1.0,
+        "latency_ms": 1474,
+        "masked_question": "Does the bank sell customer data?",
+        "answer_preview": "No, the bank never sells customer data."
+    },
+    {
+        "id": 238,
+        "timestamp": "2026-12-04T13:30:21.939302+00:00",
+        "user_id": "1",
+        "correlation_id": "script-94b81c44acda",
+        "use_case": "policy_qa",
+        "prompt_template_version": "policy_qa/v3",
+        "model_deployment": "gpt-5.1",
+        "embedding_deployment": "text-embedding-ada-002",
+        "prompt_tokens": 1207,
+        "completion_tokens": 92,
+        "total_tokens": 1299,
+        "embedding_tokens": 17,
+        "retrieved_sources": [
+            {
+                "document": "savings-account-terms.txt",
+                "page": 2,
+                "blob_path": "savings-account-terms.txt",
+                "chunk_id": "savings-account-terms.txt#p2#c1",
+                "score": 0.8287
+            }
+        ],
+        "guardrail_outcome": "passed",
+        "guardrail_details": {
+            "input_tokens": 17,
+            "params": {
+                "temperature": 0.1,
+                "top_p": 1.0,
+                "max_tokens": 2000,
+                "reasoning_effort": null
+            },
+            "top_k": 4,
+            "threshold": 0.78,
+            "collection": "bank_policies",
+            "retrieval_scores": [
+                0.8287,
+                0.8083,
+                0.7641,
+                0.7547
+            ],
+            "format_valid": true
+        },
+        "pii_masked": {},
+        "escalated": false,
+        "confidence": 1.0,
+        "latency_ms": 1505,
+        "masked_question": "How much does it cost to close a savings account 6 months after opening it?",
+        "answer_preview": "If you close a savings account 6 months after opening it, the closure charge is Rs 500."
+    },
+    {
+        "id": 237,
+        "timestamp": "2026-12-04T13:30:20.399900+00:00",
+        "user_id": "1",
+        "correlation_id": "script-18ca9f01c2e1",
+        "use_case": "refused",
+        "prompt_template_version": null,
+        "model_deployment": null,
+        "embedding_deployment": null,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "embedding_tokens": 0,
+        "retrieved_sources": [],
+        "guardrail_outcome": "out_of_scope",
+        "guardrail_details": {
+            "input_tokens": 8,
+            "scope_reason": "off_topic"
+        },
+        "pii_masked": {},
+        "escalated": false,
+        "confidence": null,
+        "latency_ms": 0,
+        "masked_question": "How long are AI assistant conversations kept?",
+        "answer_preview": "I can only help with questions about this bank's products, fees, policies and your own recent transactions."
+    },
+    {
+        "id": 236,
+        "timestamp": "2026-12-04T13:30:20.370623+00:00",
+        "user_id": "1",
+        "correlation_id": "script-8fc609d0b7ca",
+        "use_case": "policy_qa",
+        "prompt_template_version": "policy_qa/v3",
+        "model_deployment": "gpt-5.1",
+        "embedding_deployment": "text-embedding-ada-002",
+        "prompt_tokens": 1387,
+        "completion_tokens": 76,
+        "total_tokens": 1463,
+        "embedding_tokens": 19,
+        "retrieved_sources": [
+            {
+                "document": "card-dispute-procedure.txt",
+                "page": 1,
+                "blob_path": "card-dispute-procedure.txt",
+                "chunk_id": "card-dispute-procedure.txt#p1#c0",
+                "score": 0.8496
+            }
+        ],
+        "guardrail_outcome": "passed",
+        "guardrail_details": {
+            "input_tokens": 19,
+            "params": {
+                "temperature": 0.1,
+                "top_p": 1.0,
+                "max_tokens": 2000,
+                "reasoning_effort": null
+            },
+            "top_k": 4,
+            "threshold": 0.78,
+            "collection": "bank_policies",
+            "retrieval_scores": [
+                0.8496,
+                0.7946,
+                0.7795,
+                0.7557
+            ],
+            "format_valid": true
+        },
+        "pii_masked": {},
+        "escalated": false,
+        "confidence": 1.0,
+        "latency_ms": 1657,
+        "masked_question": "What is my liability if I report an unauthorised card transaction within 3 working days?",
+        "answer_preview": "If you report an unauthorised card transaction within 3 working days of receiving the bank's alert, you have zero liability for that transaction."
+    }
+]
