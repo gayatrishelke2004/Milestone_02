@@ -7,14 +7,16 @@ import yaml
 
 
 def _default_dir() -> Path:
+    """prompts/ next to the code (container: /app/prompts) or at the repo root (local runs)."""
     here = Path(__file__).resolve().parent
-    for cand in (here / "prompts", here.parents[1] / "prompts"):
+    candidates = [here / "prompts"] + [parent / "prompts" for parent in here.parents]
+    for cand in candidates:
         if cand.is_dir():
             return cand
     return here / "prompts"
 
 
-PROMPTS_DIR = Path(os.getenv("PROMPTS_DIR", str(_default_dir())))
+PROMPTS_DIR = Path(os.getenv("PROMPTS_DIR") or _default_dir())
 
 
 class PromptTemplate:
